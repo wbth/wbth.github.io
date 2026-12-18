@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Undergraduate thesis supervision by Wilfridus Handaya, Informatics, Universitas Atma Jaya Yogyakarta.">
+  <title>Thesis Supervision | Wilfridus Handaya</title>
+  <style>
+    :root {
+      --navy: #142b4a;
+      --blue: #245b91;
+      --gold: #d7a84b;
+      --ink: #243247;
+      --muted: #5a6a80;
+      --paper: #f5f7fa;
+      --white: #ffffff;
+      --line: #e4eaf1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 14px rgba(12, 29, 51, .15);
+    }
+    .brand { font-weight: 700; letter-spacing: .2px; color: var(--white); }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { color: #eaf1f8; font-size: .92rem; }
+    nav a.active { color: #f1cf86; font-weight: 650; }
+    .page-header {
+      background: linear-gradient(125deg, #142b4a 0%, #245b91 75%, #3979a9 100%);
+      color: white;
+      padding: 56px 6% 48px;
+    }
+    .page-header-inner { max-width: 1120px; margin: auto; }
+    .eyebrow {
+      color: #f1cf86;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.12; margin: 10px 0 12px; }
+    .page-header p { color: #e2eaf3; max-width: 740px; margin: 0; }
+    main { max-width: 1120px; margin: auto; padding: 40px 6% 70px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .search-box {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: .9rem;
+      min-width: 240px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .thesis-list { display: grid; gap: 14px; }
+    .thesis-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 18px 22px;
+      box-shadow: 0 5px 16px rgba(22, 45, 73, .04);
+    }
+    .thesis-item.hidden { display: none; }
+    .thesis-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: .8rem;
+    }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eaf1f8;
+      color: #244e78;
+      font-weight: 600;
+    }
+    .pill-status {
+      background: #f5efe0;
+      color: #7c5812;
+    }
+    .thesis-title {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .thesis-student {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 28px;
+      font-weight: 600;
+      font-size: .94rem;
+    }
+    .subsection {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+    .subsection h2 {
+      color: var(--navy);
+      font-size: 1.55rem;
+      margin: 0 0 8px;
+    }
+    .subsection-intro {
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: .95rem;
+    }
+    .kp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .kp-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .kp-item strong { color: var(--navy); font-size: .96rem; }
+    .kp-item span.sub { display: block; color: var(--muted); font-size: .84rem; }
+    footer { text-align: center; padding: 24px; background: #10233c; color: #c9d5e2; font-size: .86rem; }
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      nav { gap: 12px; }
+      .search-box { width: 100%; }
+      .kp-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Wilfridus Handaya <span style="color:#e4bd70">|</span> ACADEMIC PROFILE</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#about">About</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#teaching">Teaching</a>
+      <a href="projects.html">Applications</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="supervision.html" class="active">Supervision</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="eyebrow">Academic Supervision</div>
+      <h1>Thesis &amp; Internship Supervision</h1>
+      <p>
+        Selected undergraduate theses (Tugas Akhir / Skripsi) and internship supervisions
+        (Kerja Praktik / Magang) in the Informatics program, Universitas Atma Jaya Yogyakarta.
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter by topic">
+        <button class="filter-btn active" data-filter="all">All (36)</button>
+        <button class="filter-btn" data-filter="security">Cybersecurity &amp; Governance</button>
+        <button class="filter-btn" data-filter="aiml">AI / ML &amp; Threat Detection</button>
+        <button class="filter-btn" data-filter="systems">Systems, Crypto &amp; OSINT</button>
+      </div>
+      <input class="search-box" type="search" id="searchInput" placeholder="Search title or student name..." aria-label="Search theses">
+    </div>
+
+    <div class="thesis-list" id="thesisList">
+      <article class="thesis-item" data-category="security">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Cybersecurity &amp; Governance</span>
+          <span class="pill pill-status">Revision</span>
+        </div>
+        <h2 class="thesis-title">Perancangan SOP Keamanan Data dan Privasi Siswa Berbasis ISO/IEC di SMP Joannes Bosco</h2>
+        <p class="thesis-student">Alouisius Gonzaga Duan Allegra · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Defense</span>
+        </div>
+        <h2 class="thesis-title">Implementasi AES-256 pada Keamanan Data Cloud dengan Verifikasi Integritas Berbasis Blockchain</h2>
+        <p class="thesis-student">Dylan Hazael Raharja · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pengembangan Sistem POS dan Manajemen Stok Berbasis Web dengan Integrasi n8n</h2>
+        <p class="thesis-student">Raditya Alifka Baghaskara Sianipar · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="security">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Cybersecurity &amp; Governance</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Perancangan Standar Operasional Prosedur Keamanan Siber di Lingkungan Sekolah Dasar Teruna Bangsa</h2>
+        <p class="thesis-student">Julius Aditya · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Deteksi Website Phising Berbasis URL Menggunakan Deep Learning CNN dan LSTM dengan Optimasi Hyperparameter</h2>
+        <p class="thesis-student">Yudhika Wira Utama · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="security">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Cybersecurity &amp; Governance</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Fortress, Pengembangan Package Penguatan Keamanan Aplikasi Laravel Berdasarkan OWASP Top 10</h2>
+        <p class="thesis-student">Fabian Alexander Pramana · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="security">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Cybersecurity &amp; Governance</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Perancangan dan Implementasi Aplikasi Mobile SecureCheck untuk Audit Keamanan Berbasis Android</h2>
+        <p class="thesis-student">Vincent Alexander Li · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pembangunan Web Dashboard untuk Analisis Jejak Digital pada Instagram Berbasis Scraping dan Keyword Tracking</h2>
+        <p class="thesis-student">Farrelaldo Rafi Pratama P Z · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="security">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Cybersecurity &amp; Governance</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pengembangan Platform Web Vulnerability Training Berbasis Walkthrough Interaktif</h2>
+        <p class="thesis-student">Frans Daniel Rajagukguk · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+        </div>
+        <h2 class="thesis-title">Klasifikasi Serangan Honeypot IoT Menggunakan Random Forest Berbasis TF-IDF, dengan Llama 3.1 Sebagai Baseline Pembanding</h2>
+        <p class="thesis-student">Christopher William · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="security">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Cybersecurity &amp; Governance</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pengembangan API Gateway Aman dengan OAuth 2.0 dan JWT untuk Autentikasi Layanan Microservices</h2>
+        <p class="thesis-student">Veronica Regina Mambu · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pembangunan Sistem Informasi Gereja Kanak-Kanak Yesus Marau Berbasis Web</h2>
+        <p class="thesis-student">Sebastian Owen Nugroho · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pengembangan Aplikasi Web untuk Deteksi Plagiarisme Kode Sumber Java Berbasis Machine Learning</h2>
+        <p class="thesis-student">Stepanus Petra Pambudi · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2026</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pengembangan Sistem Rekomendasi Merchandise K-Pop dengan Content-Based Filtering dan Scraping Data Media Sosial</h2>
+        <p class="thesis-student">Edmond Sorensen · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pengembangan Aplikasi AI Rekomendasi Pola Makan Sehat Khusus Anak Gejala Stunting</h2>
+        <p class="thesis-student">Kristina Adine Mustika Arnalda · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Sistem Pengelolaan Aset</h2>
+        <p class="thesis-student">Ramadian Ilham Wiguna · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Optimasi Hybrid Hyperparameter Menggunakan Optuna (TPE dan Gaussian Process) untuk Peningkatan Klasifikasi Penyakit Paru-Paru Berbasis EfficientNet pada Citra CT Scan</h2>
+        <p class="thesis-student">Aldo Putra Wohangara · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Sistem Pembayaran Otomatis Berbasis Smart Contract pada Freelance Marketplace</h2>
+        <p class="thesis-student">Alexandro Lucky Wibowo · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+        </div>
+        <h2 class="thesis-title">Deteksi Intrusi Jaringan Menggunakan Algoritma Deep Learning pada Sistem Keamanan Jaringan</h2>
+        <p class="thesis-student">Valentinus Wilbert Soedjito · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Perancangan Sistem Deteksi Bot pada Media Sosial X Berbasis Machine Learning</h2>
+        <p class="thesis-student">Marcella Averina · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pengembangan Bot OSINT untuk Pengumpulan Data dan Analisis Data Media Sosial</h2>
+        <p class="thesis-student">Romanus Ndruru · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pembangunan Website dengan Integrasi AI untuk Rangkuman Otomatis dan Cek Plagiasi di Universitas Atma Jaya Yogyakarta</h2>
+        <p class="thesis-student">Stevin · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Perancangan dan Pengembangan Game 3D Ronin Sang Yamakedang: Pengalaman Bermain Menggunakan Kontrol</h2>
+        <p class="thesis-student">Sefaca Febfifa Lukmana · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Implementasi Hand-Tracking untuk Menerjemahkan Bahasa Isyarat</h2>
+        <p class="thesis-student">Bernardus Anggodho Aryudhawan Hadi · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pengembangan Model Kecerdasan Buatan Berbasis Large-Language Model untuk Wawancara dan Keputusan Rekrutmen</h2>
+        <p class="thesis-student">Carolus Seto Arianto · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Prediksi Bencana Banjir di Indonesia dan Analisis Cuaca Menggunakan Machine Learning</h2>
+        <p class="thesis-student">Rhema Stella Semaya Sutarto · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="security">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Cybersecurity &amp; Governance</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Perancangan Sistem Kunci Pintu Otomatis Berbasis IoT dengan Pengenalan Wajah dan RFID</h2>
+        <p class="thesis-student">Marselinus Dira Agaska · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pengembangan Sistem Pengirim Pesan Tersembunyi Berbasis Perangkat Android</h2>
+        <p class="thesis-student">Kevin Valencio Patsy · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+        </div>
+        <h2 class="thesis-title">Pembangunan Website Admin untuk Pengelolaan Data dan Administrasi di Gereja Kristen Jawa (GKJ) Samironobaru</h2>
+        <p class="thesis-student">Vannes Satria Gunawan · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Deteksi Website Phising Menggunakan Teknik Machine Learning</h2>
+        <p class="thesis-student">Lukito · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Perancangan Web dalam Pengenalan Budaya Terhadap Remaja</h2>
+        <p class="thesis-student">Marselino Adimas Visi Pratama · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="aiml">
+        <div class="thesis-meta">
+          <span class="pill">2024</span>
+          <span class="pill">AI / ML &amp; Threat Detection</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pembangunan Sistem Otomasi Pengumpul Data dan Pelabelan Sentimen pada Media Sosial X dan YouTube</h2>
+        <p class="thesis-student">Johanes Daulat Tamba · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2024</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pembuatan Aplikasi Mobile Sistem Informasi Kamajaya Scholarship Menggunakan Flutter</h2>
+        <p class="thesis-student">Gde Rama Vedanta Yudhistira · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="security">
+        <div class="thesis-meta">
+          <span class="pill">2024</span>
+          <span class="pill">Cybersecurity &amp; Governance</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Penggunaan Operation System Linux untuk Menganalisa Quality of Service Jaringan Wireless Local Area Network dengan Menggunakan Tools Wireshark</h2>
+        <p class="thesis-student">Ricardo Lemos Da Rosa · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2024</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+          <span class="pill pill-status">Completed (Yudisium)</span>
+        </div>
+        <h2 class="thesis-title">Pembangunan Sistem Informasi Akademik SMK Kartek 2 Jatilawang Berbasis Website</h2>
+        <p class="thesis-student">Tangkas Risdianto · Informatics, UAJY</p>
+      </article>
+
+      <article class="thesis-item" data-category="systems">
+        <div class="thesis-meta">
+          <span class="pill">2024</span>
+          <span class="pill">Systems, Crypto &amp; OSINT</span>
+        </div>
+        <h2 class="thesis-title">Pembangunan Sistem Informasi Learning Management System dengan Fitur Rencana Pembelajaran dan Laporannya</h2>
+        <p class="thesis-student">Dean Prima Utama · Informatics, UAJY</p>
+      </article>
+    </div>
+
+    <section class="subsection" id="kp">
+      <h2>Internship Supervision (Kerja Praktik / Magang)</h2>
+      <p class="subsection-intro">
+        Students supervised for industry internship (Kerja Praktik) in Informatics, Universitas Atma Jaya Yogyakarta.
+      </p>
+      <div class="kp-grid">
+        <div class="kp-item">
+          <div>
+            <strong>Sekar Arum Triwening Widyasari</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>F. Hanindya Fernandito</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Rubenz Tampubolon</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Carlos Imanuel Tangan Watun</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Nicolaus Kevin Putra Hardito</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Farell Rayner Nathanael Geovano</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Bonifasius Adhi Renalge Dewanto</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Marselino Adimas Visi Pratama</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Kristina Adine Mustika Arnalda</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Patrik Restu Kustranggono</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Elvinus</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Jawara Theo Christo</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Charli Palangan</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Bonaventura Abhinaya Prasada</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Muhammad Michael Novsada Phasa</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Javier Quentino Atmaja Guntara</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Melati Sukma</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>I Putu Wisnawa Andrian</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Stevin</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Taura Fransiskus Darsono</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Valentinus Edward Hutomo</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Christopher William</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Mardika Gidion Omega Limbongan</strong>
+            <span class="sub">Informatics, UAJY</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Gregorius Fuchen Taran Boro</strong>
+            <span class="sub">Informatics, UAJY · Magang</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Candra Dionisius Sihotang</strong>
+            <span class="sub">Informatics, UAJY · Magang</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+        <div class="kp-item">
+          <div>
+            <strong>Carolus Seto Arianto</strong>
+            <span class="sub">Informatics, UAJY · Magang</span>
+          </div>
+          <span class="pill pill-status">Completed</span>
+        </div>
+      </div>
+    </section>
+
+    <a class="back-link" href="index.html">← Back to Academic Profile</a>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Wilfridus Handaya · Academic &amp; Cybersecurity Portfolio · Universitas Atma Jaya Yogyakarta
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const buttons = document.querySelectorAll(".filter-btn");
+    const items = document.querySelectorAll(".thesis-item");
+    const searchInput = document.getElementById("searchInput");
+    let activeFilter = "all";
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      items.forEach((item) => {
+        const matchesCat = activeFilter === "all" || item.dataset.category === activeFilter;
+        const matchesText = item.textContent.toLowerCase().includes(query);
+        item.classList.toggle("hidden", !(matchesCat && matchesText));
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+  </script>
+</body>
+</html>

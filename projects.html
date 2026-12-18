@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selected applications, cybersecurity tools, forensics labs, and teaching platforms by Wilfridus Handaya.">
+  <title>Applications &amp; Labs | Wilfridus Handaya</title>
+  <style>
+    :root {
+      --navy: #142b4a;
+      --blue: #245b91;
+      --gold: #d7a84b;
+      --ink: #243247;
+      --muted: #5a6a80;
+      --paper: #f5f7fa;
+      --white: #ffffff;
+      --line: #e4eaf1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 14px rgba(12, 29, 51, .15);
+    }
+    .brand { font-weight: 700; letter-spacing: .2px; color: var(--white); }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { color: #eaf1f8; font-size: .92rem; }
+    nav a.active { color: #f1cf86; font-weight: 650; }
+    .page-header {
+      background: linear-gradient(125deg, #142b4a 0%, #245b91 75%, #3979a9 100%);
+      color: white;
+      padding: 56px 6% 48px;
+    }
+    .page-header-inner { max-width: 1120px; margin: auto; }
+    .eyebrow {
+      color: #f1cf86;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.12; margin: 10px 0 12px; }
+    .page-header p { color: #e2eaf3; max-width: 740px; margin: 0; }
+    main { max-width: 1120px; margin: auto; padding: 40px 6% 70px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .search-box {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: .9rem;
+      min-width: 240px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 7px 22px rgba(22, 45, 73, .045);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.hidden { display: none; }
+    .card-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eaf1f8;
+      color: #244e78;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .card h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .card-meta {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: .8rem;
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 28px;
+      font-weight: 600;
+      font-size: .94rem;
+    }
+    footer { text-align: center; padding: 24px; background: #10233c; color: #c9d5e2; font-size: .86rem; }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      nav { gap: 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Wilfridus Handaya <span style="color:#e4bd70">|</span> ACADEMIC PROFILE</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#about">About</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#teaching">Teaching</a>
+      <a href="projects.html" class="active">Applications</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="supervision.html">Supervision</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="eyebrow">Software &amp; Tooling</div>
+      <h1>Applications, Labs &amp; Platforms</h1>
+      <p>
+        Selected research utilities, cybersecurity tools, self-paced forensics/hacking labs,
+        and containerized exam platforms built for malware research, threat intelligence,
+        infrastructure auditing, and hands-on teaching.
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button class="filter-btn active" data-filter="all">All (9)</button>
+        <button class="filter-btn" data-filter="research">Research &amp; Threat Intel</button>
+        <button class="filter-btn" data-filter="forensics">Forensics &amp; Security Tools</button>
+        <button class="filter-btn" data-filter="labs">Teaching Labs &amp; Apps</button>
+      </div>
+      <input class="search-box" type="search" id="searchInput" placeholder="Search tool or stack..." aria-label="Search applications">
+    </div>
+
+    <div class="grid" id="projectGrid">
+      <article class="card" data-category="research">
+        <div>
+          <span class="card-tag">Research &amp; Threat Intel</span>
+          <h2>PeHeader-extractor</h2>
+          <p>
+            Static analysis utility built for Ph.D. malware detection research. Safely parses Windows
+            PE binaries (EXE, DLL, SYS, EFI) without execution and extracts 56 header, section-entropy,
+            and metadata features into ML-ready CSV datasets.
+          </p>
+        </div>
+        <div class="card-meta">Python · Malware Research · Static Analysis</div>
+      </article>
+
+      <article class="card" data-category="research">
+        <div>
+          <span class="card-tag">Research &amp; Threat Intel</span>
+          <h2>Adverse (Cyber Intel Platform)</h2>
+          <p>
+            Modular OSINT and cyber threat intelligence platform for organizing investigative evidence,
+            cross-correlating entities via graph analysis, inspecting attack surfaces, and running
+            forensic triage workflows.
+          </p>
+        </div>
+        <div class="card-meta">Python · FastAPI · Celery · OSINT / CTI</div>
+      </article>
+
+      <article class="card" data-category="forensics">
+        <div>
+          <span class="card-tag">Forensics &amp; Security Tools</span>
+          <h2>DarkScope Forensics</h2>
+          <p>
+            Offline DFIR suite for dark web and Tor Browser artifact examination across browser profiles,
+            files, disk, memory, and network PCAPs, with structured findings and custody verification.
+          </p>
+        </div>
+        <div class="card-meta">Python · Lab Mandiri · Dark Web DFIR</div>
+      </article>
+
+      <article class="card" data-category="forensics">
+        <div>
+          <span class="card-tag">Forensics &amp; Security Tools</span>
+          <h2>Crypto Forensics Lab</h2>
+          <p>
+            16-module interactive Streamlit training dashboard for investigating cryptocurrency
+            wallet and transaction flows, preserving digital evidence, and reviewing digital asset controls.
+          </p>
+        </div>
+        <div class="card-meta">Python · Streamlit · Lab Mandiri</div>
+      </article>
+
+      <article class="card" data-category="forensics">
+        <div>
+          <span class="card-tag">Forensics &amp; Security Tools</span>
+          <h2>PathSentry</h2>
+          <p>
+            Interactive terminal network path analyzer (mtr-style) measuring per-hop latency,
+            RFC 3550 jitter, and packet loss over ICMP, UDP, and TCP, with non-blocking reverse DNS
+            and optional ASN/GeoIP annotation.
+          </p>
+        </div>
+        <div class="card-meta">Go · Bubbletea TUI · Network Diagnostics</div>
+      </article>
+
+      <article class="card" data-category="forensics">
+        <div>
+          <span class="card-tag">Forensics &amp; Security Tools</span>
+          <h2>PHP Guard</h2>
+          <p>
+            Zero-dependency single-script security scanner for Linux servers that audits end-of-life
+            PHP installations, checks for critical RCE vulnerabilities (including CVE-2026-109618/109619),
+            and flags configuration risks.
+          </p>
+        </div>
+        <div class="card-meta">Python · Standard Library · Server Auditing</div>
+      </article>
+
+      <article class="card" data-category="labs">
+        <div>
+          <span class="card-tag">Teaching Labs &amp; Apps</span>
+          <h2>Ethical Hacking &amp; Secure Coding Labs</h2>
+          <p>
+            Hands-on Lab Mandiri and Cyber Range portals: hardened Docker OWASP Top 10 2025 defensive
+            web labs, vulnerable-vs-secure code comparisons, and isolated VAPT practicum targets.
+          </p>
+        </div>
+        <div class="card-meta">Docker · Laravel · Java · OWASP Top 10</div>
+      </article>
+
+      <article class="card" data-category="labs">
+        <div>
+          <span class="card-tag">Teaching Labs &amp; Apps</span>
+          <h2>Containerized Exam &amp; Lab Platforms</h2>
+          <p>
+            Artifact-driven and Dockerized practical exam environments for Cloud Security, Digital
+            Forensics, Network Security (wireless PCAP investigation), Cryptography, and Web Security.
+          </p>
+        </div>
+        <div class="card-meta">Docker · PCAP / Forensics · Practical Assessment</div>
+      </article>
+
+      <article class="card" data-category="labs">
+        <div>
+          <span class="card-tag">Teaching Labs &amp; Apps</span>
+          <h2>SecureDiary</h2>
+          <p>
+            Zero-knowledge encrypted personal diary web application implementing client-side AES-256-GCM
+            encryption, PBKDF2 key derivation, TOTP two-factor authentication, session controls, and
+            security audit logging.
+          </p>
+        </div>
+        <div class="card-meta">Laravel 11 · Web Crypto API · Zero-Knowledge E2EE</div>
+      </article>
+    </div>
+
+    <a class="back-link" href="index.html">← Back to Academic Profile</a>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Wilfridus Handaya · Academic &amp; Cybersecurity Portfolio · Universitas Atma Jaya Yogyakarta
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll("#projectGrid .card");
+    const searchInput = document.getElementById("searchInput");
+    let activeFilter = "all";
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const matchesCat = activeFilter === "all" || card.dataset.category === activeFilter;
+        const matchesText = card.textContent.toLowerCase().includes(query);
+        card.classList.toggle("hidden", !(matchesCat && matchesText));
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+  </script>
+</body>
+</html>

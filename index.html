@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Academic and cybersecurity portfolio of Wilfridus Handaya, Informatics Lecturer at Universitas Atma Jaya Yogyakarta.">
+  <title>Wilfridus Handaya | Academic &amp; Cybersecurity Portfolio</title>
+  <style>
+    :root {
+      --navy: #142b4a;
+      --blue: #245b91;
+      --gold: #d7a84b;
+      --ink: #243247;
+      --muted: #5a6a80;
+      --paper: #f5f7fa;
+      --white: #ffffff;
+      --line: #e4eaf1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 14px rgba(12, 29, 51, .15);
+    }
+    .brand { font-weight: 700; letter-spacing: .2px; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { color: #eaf1f8; font-size: .92rem; }
+    .hero {
+      background: linear-gradient(125deg, #142b4a 0%, #245b91 72%, #3979a9 100%);
+      color: white;
+      padding: 78px 6% 72px;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.55fr .65fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      color: #f1cf86;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(2.4rem, 5.5vw, 4.1rem); line-height: 1.08; margin: 12px 0; }
+    .hero h2 { font-size: 1.15rem; font-weight: 500; color: #e3edf7; margin: 0 0 16px; }
+    .hero p { color: #e2eaf3; max-width: 690px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-block; padding: 11px 18px; border-radius: 7px;
+      font-weight: 650; font-size: .92rem; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--gold); color: #172b43; }
+    .btn-outline { border-color: #b9cce0; color: white; }
+    .profile-placeholder {
+      width: min(100%, 240px); aspect-ratio: 1; border-radius: 50%;
+      margin: auto; display: grid; place-items: center; text-align: center;
+      border: 5px solid rgba(255,255,255,.75);
+      background: rgba(255,255,255,.12); color: #f4f7fb;
+      padding: 24px; font-size: .95rem;
+    }
+    main { max-width: 1120px; margin: auto; padding: 48px 6% 70px; }
+    section { margin-bottom: 54px; scroll-margin-top: 90px; }
+    .section-kicker { color: var(--blue); text-transform: uppercase; letter-spacing: 1.6px; font-size: .75rem; font-weight: 750; }
+    h2.section-title { color: var(--navy); font-size: 1.8rem; margin: 5px 0 18px; }
+    .intro { max-width: 860px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: white; border: 1px solid var(--line); border-radius: 12px;
+      padding: 22px; box-shadow: 0 7px 22px rgba(22, 45, 73, .045);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.06rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .card-meta {
+      margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line);
+      font-size: .8rem; color: var(--blue); font-weight: 600;
+    }
+    .tag {
+      display: inline-block; margin: 5px 5px 0 0; padding: 6px 11px;
+      background: #eaf1f8; color: #244e78; border-radius: 30px; font-size: .84rem;
+    }
+    .item-list { display: grid; gap: 12px; }
+    .list-item {
+      background: white; border: 1px solid var(--line); border-left: 4px solid var(--gold);
+      border-radius: 8px; padding: 16px 20px;
+    }
+    .list-item strong { color: var(--navy); }
+    .list-item p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+    .meta-row { font-size: .84rem; color: var(--blue); font-weight: 600; margin-bottom: 2px; }
+    .contact {
+      background: var(--navy); color: white; padding: 30px; border-radius: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    .contact h2 { margin: 0 0 7px; }
+    .contact p { color: #dce7f2; margin: 0; }
+    .contact a { color: #f1cf86; }
+    footer { text-align: center; padding: 24px; background: #10233c; color: #c9d5e2; font-size: .86rem; }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      nav { gap: 12px; }
+      .hero { padding-top: 55px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+      .profile-placeholder { width: 175px; }
+      .grid, .grid-2 { grid-template-columns: 1fr; }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Wilfridus Handaya <span style="color:#e4bd70">|</span> ACADEMIC PROFILE</div>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#projects">Applications</a>
+      <a href="#publications">Publications</a>
+      <a href="supervision.html">Supervision</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Academic &amp; Practitioner Profile</div>
+        <h1>Wilfridus Handaya</h1>
+        <h2>Informatics Lecturer · Cybersecurity Researcher · Digital Forensics Specialist</h2>
+        <p>
+          Lecturer in Informatics at Universitas Atma Jaya Yogyakarta with nearly 20 years of
+          combined academic and practitioner experience across information security, digital forensics,
+          OSINT, and Linux infrastructure.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="projects.html">Selected Applications</a>
+          <a class="btn btn-outline" href="supervision.html">Thesis Supervision</a>
+          <a class="btn btn-outline" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="profile-placeholder">
+        <div>
+          <div style="font-size:2.6rem; margin-bottom:8px;">＋</div>
+          <strong>Add your profile photo</strong>
+          <div style="font-size:.8rem; opacity:.85;">Replace this area with your photograph</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="about">
+      <div class="section-kicker">Introduction</div>
+      <h2 class="section-title">About Me</h2>
+      <p class="intro">
+        I am a full-time Informatics lecturer at Universitas Atma Jaya Yogyakarta (since 2013)
+        and a Certified EC-Council Instructor (CEI). My work bridges academia and field operations:
+        teaching cybersecurity and systems administration, researching machine learning for malware
+        detection (Ph.D. viva passed at Universiti Sains Malaysia), and supporting incident response,
+        Linux infrastructure hardening, and digital forensic investigations for corporate clients and
+        Indonesian government agencies.
+      </p>
+    </section>
+
+    <section id="research">
+      <div class="section-kicker">Research Focus</div>
+      <h2 class="section-title">Research Interests</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>Malware Detection &amp; ML</h3>
+            <p>Hybrid machine learning frameworks, static PE header feature analysis, and detection of fileless and cryptocurrency-mining malware.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <h3>Digital Forensics &amp; OSINT</h3>
+            <p>Digital evidence acquisition, chain-of-custody analysis, dark web monitoring, entity graph correlation, and open-source intelligence.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <h3>Security Operations &amp; Applied AI</h3>
+            <p>Vulnerability assessment, SIEM/SOAR automation, phishing and social media bot detection, and secure software engineering.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="teaching">
+      <div class="section-kicker">Academic &amp; Training Activities</div>
+      <h2 class="section-title">Teaching &amp; Supervision</h2>
+      <p class="intro">
+        Undergraduate instruction at Universitas Atma Jaya Yogyakarta, thesis supervision in applied
+        security and machine learning, and official EC-Council certification training (CSCU, CND, CEH, CHFI).
+      </p>
+      <div>
+        <span class="tag">Cybersecurity</span>
+        <span class="tag">Digital Forensics</span>
+        <span class="tag">Ethical Hacking</span>
+        <span class="tag">Cryptography</span>
+        <span class="tag">Network Security</span>
+        <span class="tag">Cloud Security</span>
+        <span class="tag">Data Security</span>
+        <span class="tag">Linux Administration</span>
+        <span class="tag">Secure Coding (OWASP)</span>
+      </div>
+      <div style="margin-top:22px;">
+        <div class="meta-row" style="margin-bottom:10px;">Courses Taught · Semester Gasal 2026/2027 (Informatics, UAJY)</div>
+        <div class="grid">
+          <div class="list-item">
+            <strong>Peretasan Etis</strong>
+            <p>IF2560503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Kriptografi</strong>
+            <p>IF2561503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Forensik Digital</strong>
+            <p>IF2563503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Keamanan Jaringan</strong>
+            <p>IF2559503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Keamanan Cloud</strong>
+            <p>IF2564603 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Penulisan Proposal Tugas Akhir</strong>
+            <p>IF2530703 · 3 SKS</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="meta-row" style="margin-bottom:10px;">Courses Taught · Semester Genap 2025/2026 (Informatics, UAJY)</div>
+        <div class="grid">
+          <div class="list-item">
+            <strong>Forensik Digital</strong>
+            <p>IF2563503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Pengkodean Aman</strong>
+            <p>IF2562503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Dasar Keamanan Sistem</strong>
+            <p>IF2512202 · 2 SKS (Classes C &amp; D)</p>
+          </div>
+          <div class="list-item">
+            <strong>Keamanan Jaringan</strong>
+            <p>IF2559503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Peretasan Etis</strong>
+            <p>IF2560503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Kriptografi</strong>
+            <p>IF2561503 · 3 SKS</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="meta-row" style="margin-bottom:10px;">Courses Taught · Semester Gasal 2025/2026 (Informatics, UAJY)</div>
+        <div class="grid">
+          <div class="list-item">
+            <strong>Keamanan Jaringan</strong>
+            <p>IF2559503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Peretasan Etis</strong>
+            <p>IF2560503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Forensik Digital</strong>
+            <p>IF2563503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Keamanan Data</strong>
+            <p>IF2566603 · 3 SKS</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="meta-row" style="margin-bottom:10px;">Courses Taught · Semester Genap 2024/2025 (Informatics, UAJY)</div>
+        <div class="grid">
+          <div class="list-item">
+            <strong>Dasar Keamanan Sistem</strong>
+            <p>INFT09203 · 3 SKS (Classes A &amp; B)</p>
+          </div>
+          <div class="list-item">
+            <strong>Forensik Digital</strong>
+            <p>INFT49603 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Peretasan Etis</strong>
+            <p>INFT51603 · 3 SKS</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="meta-row" style="margin-bottom:10px;">Courses Taught · Semester Gasal 2024/2025 (Informatics, UAJY)</div>
+        <div class="grid">
+          <div class="list-item">
+            <strong>Pemrograman Web</strong>
+            <p>INFT29503 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Penulisan Proposal Tugas Akhir</strong>
+            <p>INFT33703 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Forensik Digital</strong>
+            <p>INFT49603 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Peretasan Etis</strong>
+            <p>INFT51603 · 3 SKS (Classes A &amp; C)</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="meta-row" style="margin-bottom:10px;">Courses Taught · Semester Genap 2023/2024 (Informatics, UAJY)</div>
+        <div class="grid">
+          <div class="list-item">
+            <strong>Dasar Keamanan Sistem</strong>
+            <p>INFT09203 · 3 SKS (Classes D &amp; E)</p>
+          </div>
+          <div class="list-item">
+            <strong>Forensik Digital</strong>
+            <p>INFT49603 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Peretasan Etis</strong>
+            <p>INFT51603 · 3 SKS (Classes A &amp; B)</p>
+          </div>
+          <div class="list-item">
+            <strong>Kuliah Lapangan</strong>
+            <p>INFT24501 · 0.5 SKS</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="meta-row" style="margin-bottom:10px;">Courses Taught · Semester Gasal 2023/2024 (Informatics, UAJY)</div>
+        <div class="grid">
+          <div class="list-item">
+            <strong>Penulisan Proposal Tugas Akhir</strong>
+            <p>INFT33703 · 3 SKS</p>
+          </div>
+          <div class="list-item">
+            <strong>Forensik Digital</strong>
+            <p>INFT49603 · 3 SKS (Classes A &amp; B)</p>
+          </div>
+          <div class="list-item">
+            <strong>Peretasan Etis</strong>
+            <p>INFT51603 · 3 SKS</p>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:16px;">
+        <a href="supervision.html"><strong>View supervised undergraduate theses (Tugas Akhir / Skripsi) →</strong></a>
+      </p>
+    </section>
+
+    <section id="projects">
+      <div class="section-kicker">Software &amp; Tooling</div>
+      <h2 class="section-title">Selected Applications, Labs &amp; Platforms</h2>
+      <p class="intro" style="margin-bottom:20px;">
+        Tools, labs, and applications built for malware research, threat intelligence, digital forensics,
+        network diagnostics, and hands-on cybersecurity instruction.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>Research &amp; Threat Intelligence</h3>
+            <p>
+              <strong>PeHeader-extractor</strong> for static PE feature extraction in ML malware research, and
+              <strong>Adverse</strong> for OSINT, entity graph correlation, and forensic triage.
+            </p>
+          </div>
+          <div class="card-meta">Python · FastAPI · Celery · Static Analysis</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Forensics &amp; Security Auditing</h3>
+            <p>
+              <strong>DarkScope Forensics</strong> (dark web DFIR), <strong>Crypto Forensics Lab</strong>,
+              <strong>PathSentry</strong> (network path/jitter TUI), and <strong>PHP Guard</strong> (server CVE audit).
+            </p>
+          </div>
+          <div class="card-meta">Python · Go · Streamlit · DFIR</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Teaching Labs &amp; Secure Apps</h3>
+            <p>
+              <strong>Lab Mandiri</strong> &amp; <strong>Cyber Range</strong> (OWASP Top 10, ethical hacking),
+              containerized <strong>Exam Platforms</strong> (Cloud, Forensics, Network, Crypto, Web), and <strong>SecureDiary</strong>.
+            </p>
+          </div>
+          <div class="card-meta">Docker · Laravel · Java · Web Crypto API</div>
+        </article>
+      </div>
+      <p style="margin-top:16px;">
+        <a href="projects.html"><strong>Explore all 9 applications, labs &amp; platforms →</strong></a>
+      </p>
+    </section>
+
+    <section id="publications">
+      <div class="section-kicker">Scholarly Work</div>
+      <h2 class="section-title">Selected Publications &amp; Books</h2>
+      <div class="item-list">
+        <div class="list-item">
+          <strong>Integrated hybrid learning framework for detecting cryptocurrency mining malware using PE header analysis</strong>
+          <p>Handaya, W. B. T., Yusoff, M. N., &amp; Jantan, A. (2026). <em>2026 5th Asia-Pacific Computer Technologies Conference (APCT)</em>, pp. 187–191. <a href="https://doi.org/10.23919/APCTCPS00003.2026.00037" target="_blank" rel="noopener">doi:10.23919/APCTCPS00003.2026.00037</a></p>
+        </div>
+        <div class="list-item">
+          <strong>Pengembangan sistem rekomendasi merchandise K-Pop dengan content-based filtering dan scraping data Indonesia</strong>
+          <p>Sorensen, E., Handaya, W. B. T., &amp; Sundoro, B. T. (2026). <em>Jurnal Informatika Atma Jogja</em>, 7(1), 21–32. <a href="https://doi.org/10.24002/jiaj.v7i1.14252" target="_blank" rel="noopener">doi:10.24002/jiaj.v7i1.14252</a></p>
+        </div>
+        <div class="list-item">
+          <strong>Prediksi akun bot pada media sosial X menggunakan Random Forest, XGBoost, dan SVM</strong>
+          <p>Averina, M., Handaya, W. B. T., &amp; Santoso, A. J. (2025). <em>Jurnal Informatika Atma Jogja</em>, 6(2), 57–68. <a href="https://doi.org/10.24002/jiaj.v6i2.12948" target="_blank" rel="noopener">doi:10.24002/jiaj.v6i2.12948</a></p>
+        </div>
+        <div class="list-item">
+          <strong>Deteksi website phishing menggunakan teknik machine learning</strong>
+          <p>Lukito, &amp; Handaya, W. B. T. (2025). <em>Jurnal Informatika Atma Jogja</em>, 6(1), 69–80. <a href="https://doi.org/10.24002/jiaj.v6i1.11538" target="_blank" rel="noopener">doi:10.24002/jiaj.v6i1.11538</a></p>
+        </div>
+        <div class="list-item">
+          <strong>Forensik Digital Dasar &amp; Forensik Digital Lanjut (Textbooks)</strong>
+          <p>Handaya, W. B. T., Santoso, A. J., Juvent, W., &amp; Dharma, J. K. S. (2024). Graha Ilmu. ISBN 978-623-376-541-1 &amp; 978-623-376-540-4.</p>
+        </div>
+        <div class="list-item">
+          <strong>Machine learning approach for detection of fileless cryptocurrency mining malware</strong>
+          <p>Handaya, W. B. T., Yusoff, M. N., &amp; Jantan, A. (2020). <em>Journal of Physics: Conference Series</em>, 1450(1), 012075. <a href="https://doi.org/10.1088/1742-6596/1450/1/012075" target="_blank" rel="noopener">doi:10.1088/1742-6596/1450/1/012075</a></p>
+        </div>
+      </div>
+      <p class="intro" style="margin-top:14px;">
+        Also serves as Reviewer &amp; Editor for <em>Jurnal Informatika Atma Jogja</em> and <em>Jurnal Informatika Proxies</em>,
+        and as a reviewer for <em>IEEE Transactions on Artificial Intelligence (TAI)</em> and <em>IJASE</em>.
+        Full publication list: <a href="https://scholar.google.com/citations?user=-DPPMVQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> ·
+        <a href="https://orcid.org/0000-0002-4394-7056" target="_blank" rel="noopener">ORCID</a>.
+      </p>
+    </section>
+
+    <section id="credentials">
+      <div class="section-kicker">Background</div>
+      <h2 class="section-title">Education, Experience &amp; Certifications</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <h3>Education</h3>
+            <p style="margin-bottom:10px;">
+              <strong>Ph.D. in Computer Science</strong> (viva passed, awaiting conferment)<br>
+              Universiti Sains Malaysia, Penang<br>
+              <em>Dissertation: Hybrid machine learning framework for detecting cryptocurrency-mining malware from PE header features.</em>
+            </p>
+            <p style="margin-bottom:10px;">
+              <strong>M.Cs. in Computer Science</strong> (2007–2009)<br>
+              Universitas Gadjah Mada, Yogyakarta
+            </p>
+            <p>
+              <strong>B.Eng. in Informatics</strong> (2000–2004)<br>
+              Universitas Atma Jaya Yogyakarta
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Professional Roles &amp; Credentials</h3>
+            <p style="margin-bottom:10px;">
+              <strong>Selected Roles:</strong> System &amp; Security Lead (TuwuhWutuh.id), Senior Linux SysAdmin &amp; CSIRT Member (LPKA UKM), Digital Forensics &amp; OSINT Consultant (incl. KPK &amp; international clients), SME Digital Forensics (Cybint), EN→ID Technical Translator.
+            </p>
+            <p>
+              <strong>Certifications:</strong> CEI (2017), CEH (2021), CHFI (2023), CND (2024), CSCU (2024), SUSE Certified Administrator SLES 15 (2025), CAIPM (2026), AIE (2026).
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <h2>Let's Connect</h2>
+          <p>For academic collaboration, research discussion, cybersecurity training, or forensic consulting.</p>
+          <p style="margin-top:8px;">Yogyakarta, Indonesia · Universitas Atma Jaya Yogyakarta</p>
+        </div>
+        <div>
+          <p><a href="mailto:wilfridus.handaya@gmail.com">wilfridus.handaya@gmail.com</a></p>
+          <p><a href="https://www.linkedin.com/in/wilfridus-handaya-46717153" target="_blank" rel="noopener">LinkedIn Profile</a></p>
+          <p><a href="https://scholar.google.com/citations?user=-DPPMVQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p>
+          <p><a href="https://orcid.org/0000-0002-4394-7056" target="_blank" rel="noopener">ORCID (0000-0002-4394-7056)</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Wilfridus Handaya · Academic &amp; Cybersecurity Portfolio · Universitas Atma Jaya Yogyakarta
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
