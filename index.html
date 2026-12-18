@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Cybersecurity, digital forensics, OSINT, and academic portfolio of Wilfridus Handaya.">
+  <meta property="og:title" content="Wilfridus Handaya | Cybersecurity &amp; Academic Portfolio">
+  <meta property="og:description" content="Cybersecurity practitioner, digital forensics &amp; OSINT specialist, and Informatics lecturer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wbth.github.io/">
+  <meta property="og:image" content="https://wbth.github.io/assets/profile.jpg">
   <title>Wilfridus Handaya | Cybersecurity &amp; Academic Portfolio</title>
   <style>
     :root {
@@ -73,12 +78,12 @@
     }
     .btn-primary { background: var(--gold); color: #172b43; }
     .btn-outline { border-color: #b9cce0; color: white; }
-    .profile-placeholder {
+    .profile-photo {
       width: min(100%, 240px); aspect-ratio: 1; border-radius: 50%;
-      margin: auto; display: grid; place-items: center; text-align: center;
-      border: 5px solid rgba(255,255,255,.75);
-      background: rgba(255,255,255,.12); color: #f4f7fb;
-      padding: 24px; font-size: .95rem;
+      margin: auto; display: block;
+      object-fit: cover; object-position: center 14%;
+      border: 5px solid rgba(255,255,255,.8);
+      box-shadow: 0 12px 30px rgba(10, 22, 40, .28);
     }
     main { max-width: 1120px; margin: auto; padding: 48px 6% 70px; }
     section { margin-bottom: 54px; scroll-margin-top: 90px; }
@@ -126,7 +131,7 @@
       nav { gap: 12px; }
       .hero { padding-top: 55px; }
       .hero-inner { grid-template-columns: 1fr; gap: 32px; }
-      .profile-placeholder { width: 175px; }
+      .profile-photo { width: 175px; }
       .grid, .grid-2 { grid-template-columns: 1fr; }
       .contact { align-items: flex-start; flex-direction: column; }
     }
@@ -163,13 +168,7 @@
           <a class="btn btn-outline" href="#contact">Get in Touch</a>
         </div>
       </div>
-      <div class="profile-placeholder">
-        <div>
-          <div style="font-size:2.6rem; margin-bottom:8px;">＋</div>
-          <strong>Add your profile photo</strong>
-          <div style="font-size:.8rem; opacity:.85;">Replace this area with your photograph</div>
-        </div>
-      </div>
+      <img class="profile-photo" src="assets/profile.jpg" alt="Wilfridus Handaya">
     </div>
   </div>
 
