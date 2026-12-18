@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Academic and cybersecurity portfolio of Wilfridus Handaya, Informatics Lecturer at Universitas Atma Jaya Yogyakarta.">
-  <title>Wilfridus Handaya | Academic &amp; Cybersecurity Portfolio</title>
+  <meta name="description" content="Cybersecurity, digital forensics, OSINT, and academic portfolio of Wilfridus Handaya.">
+  <title>Wilfridus Handaya | Cybersecurity &amp; Academic Portfolio</title>
   <style>
     :root {
       --navy: #142b4a;
@@ -134,15 +134,15 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">Wilfridus Handaya <span style="color:#e4bd70">|</span> ACADEMIC PROFILE</div>
+    <div class="brand">Wilfridus Handaya <span style="color:#e4bd70">|</span> PORTFOLIO</div>
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
+      <a href="#practice">Experience</a>
+      <a href="projects.html">Applications</a>
       <a href="#research">Research</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#projects">Applications</a>
-      <a href="#publications">Publications</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="publications.html">Publications</a>
       <a href="supervision.html">Supervision</a>
-      <a href="#credentials">Credentials</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -150,17 +150,16 @@
   <div class="hero">
     <div class="hero-inner">
       <div>
-        <div class="eyebrow">Academic &amp; Practitioner Profile</div>
+        <div class="eyebrow">Cybersecurity · Digital Forensics · Informatics</div>
         <h1>Wilfridus Handaya</h1>
-        <h2>Informatics Lecturer · Cybersecurity Researcher · Digital Forensics Specialist</h2>
+        <h2>Cybersecurity Practitioner · Digital Forensics &amp; OSINT Specialist · Informatics Lecturer</h2>
         <p>
-          Lecturer in Informatics at Universitas Atma Jaya Yogyakarta with nearly 20 years of
-          combined academic and practitioner experience across information security, digital forensics,
-          OSINT, and Linux infrastructure.
+          Nearly 20 years of combined field and academic experience across Linux infrastructure,
+          security operations, incident response, digital forensics, OSINT, and university teaching.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="projects.html">Selected Applications</a>
-          <a class="btn btn-outline" href="supervision.html">Thesis Supervision</a>
+          <a class="btn btn-primary" href="#practice">Practitioner Experience</a>
+          <a class="btn btn-outline" href="projects.html">Applications &amp; Tools</a>
           <a class="btn btn-outline" href="#contact">Get in Touch</a>
         </div>
       </div>
@@ -176,16 +175,105 @@
 
   <main>
     <section id="about">
-      <div class="section-kicker">Introduction</div>
+      <div class="section-kicker">Profile</div>
       <h2 class="section-title">About Me</h2>
       <p class="intro">
-        I have been teaching Informatics and cybersecurity in higher education since 2006, beginning
-        at Universitas Kristen Maranatha, Bandung (2006–2013), and continuing as a full-time
-        lecturer at Universitas Atma Jaya Yogyakarta (since 2013), alongside serving as a Certified
-        EC-Council Instructor (CEI). My work bridges academia and field operations: researching
-        machine learning for malware detection (Ph.D. viva passed at Universiti Sains Malaysia),
-        and supporting incident response, Linux infrastructure hardening, and digital forensic
-        investigations for corporate clients and Indonesian government agencies.
+        I work at the intersection of hands-on security operations and higher education. On the
+        practitioner side, I manage Linux infrastructure, run security monitoring and incident response,
+        and conduct digital forensic and OSINT investigations for corporate, government, and international
+        clients. On the academic side, I have taught Informatics and cybersecurity since 2006
+        (Universitas Kristen Maranatha, 2006–2013; Universitas Atma Jaya Yogyakarta, 2013–Present),
+        completed my Ph.D. viva in malware detection at Universiti Sains Malaysia, and instruct
+        official EC-Council certification courses.
+      </p>
+    </section>
+
+    <section id="practice">
+      <div class="section-kicker">Field &amp; Consulting</div>
+      <h2 class="section-title">Industry &amp; Practitioner Experience</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>Security Operations &amp; Linux Infrastructure</h3>
+            <p>
+              Managed 50+ Linux servers on VMware ESXi and Proxmox, automated patching with Ansible,
+              and deployed Wazuh, Security Onion, LibreNMS, and SOAR monitoring workflows while maintaining
+              99.9% service uptime (TuwuhWutuh.id &amp; LPKA UKM).
+            </p>
+          </div>
+          <div class="card-meta">Linux · VMware / Proxmox · Wazuh · SOAR</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Digital Forensics &amp; OSINT</h3>
+            <p>
+              Digital evidence acquisition, forensic reporting, and expert testimony for Indonesia's
+              Corruption Eradication Commission (KPK) and corporate clients; passive reconnaissance,
+              exposure assessments, and open-source investigations for international clients including
+              Anayist (Germany) and Centre for Information Resilience (UK).
+            </p>
+          </div>
+          <div class="card-meta">DFIR · Chain of Custody · Passive Recon · OSINT</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Security Training &amp; Localization</h3>
+            <p>
+              Certified EC-Council Instructor (CEH, CHFI, CND, CSCU) with 20+ delivered courses,
+              Digital Forensics SME (Cybint Solutions, building 10+ modules and AWS labs), and
+              English-to-Indonesian technical localization for software and security documentation.
+            </p>
+          </div>
+          <div class="card-meta">EC-Council CEI · AWS Labs · EN→ID Localization</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-kicker">Software &amp; Tooling</div>
+      <h2 class="section-title">Selected Applications, Labs &amp; Platforms</h2>
+      <p class="intro" style="margin-bottom:20px;">
+        Tools, labs, and applications built for threat intelligence, digital forensics, network
+        diagnostics, malware research, and hands-on cybersecurity instruction.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>Research &amp; Threat Intelligence</h3>
+            <p>
+              <strong>PeHeader-extractor</strong> for static PE feature extraction in ML malware research, and
+              <strong>Adverse</strong> for OSINT, entity graph correlation, and forensic triage.
+            </p>
+          </div>
+          <div class="card-meta">Python · FastAPI · Celery · Static Analysis</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Forensics &amp; Security Auditing</h3>
+            <p>
+              <strong>DarkScope Forensics</strong> (dark web DFIR), <strong>USB Endpoint Forensics</strong>,
+              <strong>PathSentry</strong> (network path/jitter TUI), and <strong>PHP Guard</strong> (server CVE audit).
+            </p>
+          </div>
+          <div class="card-meta">Python · Go · DFIR · Server Auditing</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Training Labs &amp; Secure Systems</h3>
+            <p>
+              <strong>Lab Mandiri</strong> &amp; <strong>Cyber Range</strong> (OWASP Top 10, ethical hacking),
+              containerized <strong>Exam Platforms</strong>, <strong>POS Valas</strong>, and <strong>SecureDiary</strong>.
+            </p>
+          </div>
+          <div class="card-meta">Docker · Laravel · Java · Web Crypto API</div>
+        </article>
+      </div>
+      <p style="margin-top:16px;">
+        <a href="projects.html"><strong>Explore all 15 applications, labs &amp; platforms →</strong></a>
       </p>
     </section>
 
@@ -236,52 +324,6 @@
       <p style="margin-top:16px; display:flex; flex-wrap:wrap; gap:20px;">
         <a href="teaching.html"><strong>View course teaching history (since 2006) →</strong></a>
         <a href="supervision.html"><strong>View supervised theses &amp; internships →</strong></a>
-      </p>
-    </section>
-
-    <section id="projects">
-      <div class="section-kicker">Software &amp; Tooling</div>
-      <h2 class="section-title">Selected Applications, Labs &amp; Platforms</h2>
-      <p class="intro" style="margin-bottom:20px;">
-        Tools, labs, and applications built for malware research, threat intelligence, digital forensics,
-        network diagnostics, and hands-on cybersecurity instruction.
-      </p>
-      <div class="grid">
-        <article class="card">
-          <div>
-            <h3>Research &amp; Threat Intelligence</h3>
-            <p>
-              <strong>PeHeader-extractor</strong> for static PE feature extraction in ML malware research, and
-              <strong>Adverse</strong> for OSINT, entity graph correlation, and forensic triage.
-            </p>
-          </div>
-          <div class="card-meta">Python · FastAPI · Celery · Static Analysis</div>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>Forensics &amp; Security Auditing</h3>
-            <p>
-              <strong>DarkScope Forensics</strong> (dark web DFIR), <strong>Crypto Forensics Lab</strong>,
-              <strong>PathSentry</strong> (network path/jitter TUI), and <strong>PHP Guard</strong> (server CVE audit).
-            </p>
-          </div>
-          <div class="card-meta">Python · Go · Streamlit · DFIR</div>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>Teaching Labs &amp; Secure Apps</h3>
-            <p>
-              <strong>Lab Mandiri</strong> &amp; <strong>Cyber Range</strong> (OWASP Top 10, ethical hacking),
-              containerized <strong>Exam Platforms</strong> (Cloud, Forensics, Network, Crypto, Web), and <strong>SecureDiary</strong>.
-            </p>
-          </div>
-          <div class="card-meta">Docker · Laravel · Java · Web Crypto API</div>
-        </article>
-      </div>
-      <p style="margin-top:16px;">
-        <a href="projects.html"><strong>Explore all 15 applications, labs &amp; platforms →</strong></a>
       </p>
     </section>
 
@@ -397,7 +439,7 @@
   </main>
 
   <footer>
-    © <span id="year"></span> Wilfridus Handaya · Academic &amp; Cybersecurity Portfolio · Universitas Atma Jaya Yogyakarta
+    © <span id="year"></span> Wilfridus Handaya · Cybersecurity &amp; Academic Portfolio
   </footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();

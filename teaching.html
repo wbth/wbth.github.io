@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Teaching history and courses taught by Wilfridus Handaya at Universitas Atma Jaya Yogyakarta.">
+  <meta name="description" content="Teaching history and courses taught by Wilfridus Handaya since 2006.">
   <title>Teaching History | Wilfridus Handaya</title>
   <style>
     :root {
@@ -81,27 +81,36 @@
       color: var(--white);
       border-color: var(--navy);
     }
-    .semester-block { margin-bottom: 30px; }
-    .semester-block.hidden { display: none; }
-    .semester-title {
-      color: var(--navy);
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin: 0 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--line);
-    }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .list-item {
+    .semester-block {
       background: var(--white);
       border: 1px solid var(--line);
       border-left: 4px solid var(--gold);
-      border-radius: 8px;
-      padding: 15px 18px;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 14px;
       box-shadow: 0 4px 12px rgba(22, 45, 73, .035);
     }
-    .list-item strong { color: var(--navy); display: block; }
-    .list-item p { margin: 4px 0 0; color: var(--muted); font-size: .88rem; }
+    .semester-block.hidden { display: none; }
+    .semester-title {
+      color: var(--navy);
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .course-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .course-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      background: #eaf1f8;
+      color: #244e78;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 500;
+    }
     .actions-row {
       display: flex;
       flex-wrap: wrap;
@@ -111,24 +120,21 @@
       font-size: .94rem;
     }
     footer { text-align: center; padding: 24px; background: #10233c; color: #c9d5e2; font-size: .86rem; }
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
     @media (max-width: 760px) {
       .topbar { align-items: flex-start; flex-direction: column; }
       nav { gap: 12px; }
-      .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html">Wilfridus Handaya <span style="color:#e4bd70">|</span> ACADEMIC PROFILE</a>
+    <a class="brand" href="index.html">Wilfridus Handaya <span style="color:#e4bd70">|</span> PORTFOLIO</a>
     <nav aria-label="Main navigation">
       <a href="index.html#about">About</a>
+      <a href="index.html#practice">Experience</a>
+      <a href="projects.html">Applications</a>
       <a href="index.html#research">Research</a>
       <a href="teaching.html" class="active">Teaching</a>
-      <a href="projects.html">Applications</a>
       <a href="publications.html">Publications</a>
       <a href="supervision.html">Supervision</a>
       <a href="index.html#contact">Contact</a>
@@ -137,7 +143,7 @@
 
   <div class="page-header">
     <div class="page-header-inner">
-      <div class="eyebrow">Academic Activities</div>
+      <div class="eyebrow">Teaching &amp; Training</div>
       <h1>Teaching History</h1>
       <p>
         Undergraduate courses taught in Informatics since 2006, at Universitas Kristen Maranatha
@@ -163,439 +169,196 @@
     </div>
 
     <section class="semester-block" data-year="2026-2027">
-      <h2 class="semester-title">Odd Semester 2026/2027 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Peretasan Etis</strong>
-          <p>IF2560503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Kriptografi</strong>
-          <p>IF2561503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Forensik Digital</strong>
-          <p>IF2563503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Keamanan Jaringan</strong>
-          <p>IF2559503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Keamanan Cloud</strong>
-          <p>IF2564603 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Penulisan Proposal Tugas Akhir</strong>
-          <p>IF2530703 · 3 Credits</p>
-        </div>
+      <h2 class="semester-title">Odd Semester 2026/2027 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Ethical Hacking</span>
+        <span class="course-tag">Cryptography</span>
+        <span class="course-tag">Digital Forensics</span>
+        <span class="course-tag">Network Security</span>
+        <span class="course-tag">Cloud Security</span>
+        <span class="course-tag">Thesis Proposal Writing</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2025-2026">
-      <h2 class="semester-title">Even Semester 2025/2026 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Forensik Digital</strong>
-          <p>IF2563503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Pengkodean Aman</strong>
-          <p>IF2562503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Dasar Keamanan Sistem</strong>
-          <p>IF2512202 · 2 Credits (Classes C &amp; D)</p>
-        </div>
-        <div class="list-item">
-          <strong>Keamanan Jaringan</strong>
-          <p>IF2559503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Peretasan Etis</strong>
-          <p>IF2560503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Kriptografi</strong>
-          <p>IF2561503 · 3 Credits</p>
-        </div>
+      <h2 class="semester-title">Even Semester 2025/2026 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Digital Forensics</span>
+        <span class="course-tag">Secure Coding</span>
+        <span class="course-tag">System Security Fundamentals</span>
+        <span class="course-tag">Network Security</span>
+        <span class="course-tag">Ethical Hacking</span>
+        <span class="course-tag">Cryptography</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2025-2026">
-      <h2 class="semester-title">Odd Semester 2025/2026 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Keamanan Jaringan</strong>
-          <p>IF2559503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Peretasan Etis</strong>
-          <p>IF2560503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Forensik Digital</strong>
-          <p>IF2563503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Keamanan Data</strong>
-          <p>IF2566603 · 3 Credits</p>
-        </div>
+      <h2 class="semester-title">Odd Semester 2025/2026 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Network Security</span>
+        <span class="course-tag">Ethical Hacking</span>
+        <span class="course-tag">Digital Forensics</span>
+        <span class="course-tag">Data Security</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2024-2025">
-      <h2 class="semester-title">Even Semester 2024/2025 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Dasar Keamanan Sistem</strong>
-          <p>INFT09203 · 3 Credits (Classes A &amp; B)</p>
-        </div>
-        <div class="list-item">
-          <strong>Forensik Digital</strong>
-          <p>INFT49603 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Peretasan Etis</strong>
-          <p>INFT51603 · 3 Credits</p>
-        </div>
+      <h2 class="semester-title">Even Semester 2024/2025 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">System Security Fundamentals</span>
+        <span class="course-tag">Digital Forensics</span>
+        <span class="course-tag">Ethical Hacking</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2024-2025">
-      <h2 class="semester-title">Odd Semester 2024/2025 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Pemrograman Web</strong>
-          <p>INFT29503 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Penulisan Proposal Tugas Akhir</strong>
-          <p>INFT33703 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Forensik Digital</strong>
-          <p>INFT49603 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Peretasan Etis</strong>
-          <p>INFT51603 · 3 Credits (Classes A &amp; C)</p>
-        </div>
+      <h2 class="semester-title">Odd Semester 2024/2025 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Web Programming</span>
+        <span class="course-tag">Thesis Proposal Writing</span>
+        <span class="course-tag">Digital Forensics</span>
+        <span class="course-tag">Ethical Hacking</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2023-2024">
-      <h2 class="semester-title">Even Semester 2023/2024 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Dasar Keamanan Sistem</strong>
-          <p>INFT09203 · 3 Credits (Classes D &amp; E)</p>
-        </div>
-        <div class="list-item">
-          <strong>Forensik Digital</strong>
-          <p>INFT49603 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Peretasan Etis</strong>
-          <p>INFT51603 · 3 Credits (Classes A &amp; B)</p>
-        </div>
-        <div class="list-item">
-          <strong>Kuliah Lapangan</strong>
-          <p>INFT24501 · 0.5 Credits</p>
-        </div>
+      <h2 class="semester-title">Even Semester 2023/2024 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">System Security Fundamentals</span>
+        <span class="course-tag">Digital Forensics</span>
+        <span class="course-tag">Ethical Hacking</span>
+        <span class="course-tag">Field Study</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2023-2024">
-      <h2 class="semester-title">Odd Semester 2023/2024 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Penulisan Proposal Tugas Akhir</strong>
-          <p>INFT33703 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Forensik Digital</strong>
-          <p>INFT49603 · 3 Credits (Classes A &amp; B)</p>
-        </div>
-        <div class="list-item">
-          <strong>Peretasan Etis</strong>
-          <p>INFT51603 · 3 Credits</p>
-        </div>
+      <h2 class="semester-title">Odd Semester 2023/2024 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Thesis Proposal Writing</span>
+        <span class="course-tag">Digital Forensics</span>
+        <span class="course-tag">Ethical Hacking</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2017-2018">
-      <h2 class="semester-title">Odd Semester 2017/2018 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Pengantar Sistem Informasi</strong>
-          <p>INF0613 · 3 Credits (Classes E &amp; F)</p>
-        </div>
-        <div class="list-item">
-          <strong>Technopreneurship</strong>
-          <p>INF3562 · 2 Credits</p>
-        </div>
+      <h2 class="semester-title">Odd Semester 2017/2018 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Introduction to Information Systems</span>
+        <span class="course-tag">Technopreneurship</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2016-2017">
-      <h2 class="semester-title">Even Semester 2016/2017 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Praktikum Sistem Digital</strong>
-          <p>INF2032 · 2 Credits (Classes C &amp; D)</p>
-        </div>
-        <div class="list-item">
-          <strong>Praktikum Jaringan Komputer</strong>
-          <p>INF2942 · 2 Credits (Classes E &amp; F)</p>
-        </div>
+      <h2 class="semester-title">Even Semester 2016/2017 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Digital Systems Practicum</span>
+        <span class="course-tag">Computer Networks Practicum</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2016-2017">
-      <h2 class="semester-title">Odd Semester 2016/2017 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Praktikum Sistem Digital</strong>
-          <p>INF2032 · 2 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Pemrograman Web</strong>
-          <p>INF2133 · 3 Credits (Classes D &amp; E)</p>
-        </div>
-        <div class="list-item">
-          <strong>Pengantar Sistem Mobile dan Nirkabel</strong>
-          <p>INF2232 · 1 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Technopreneurship</strong>
-          <p>INF4373 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Pemrograman Jaringan</strong>
-          <p>INF6773 · 1.5 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Kapita Selekta Komputasi Mobile</strong>
-          <p>INF7173 · 3 Credits</p>
-        </div>
+      <h2 class="semester-title">Odd Semester 2016/2017 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Digital Systems Practicum</span>
+        <span class="course-tag">Web Programming</span>
+        <span class="course-tag">Introduction to Mobile &amp; Wireless Systems</span>
+        <span class="course-tag">Technopreneurship</span>
+        <span class="course-tag">Network Programming</span>
+        <span class="course-tag">Selected Topics in Mobile Computing</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2015-2016">
-      <h2 class="semester-title">Even Semester 2015/2016 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Praktikum Sistem Digital</strong>
-          <p>INF2032 · 2 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Jaringan Komputer</strong>
-          <p>INF2842 · 2 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Praktikum Jaringan Komputer</strong>
-          <p>INF2942 · 2 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Technopreneurship</strong>
-          <p>INF4373 · 3 Credits (Classes A &amp; B)</p>
-        </div>
-        <div class="list-item">
-          <strong>Aplikasi Mobile untuk Bisnis</strong>
-          <p>INF6273 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Kapita Selekta Komputasi Mobile</strong>
-          <p>INF7173 · 3 Credits</p>
-        </div>
+      <h2 class="semester-title">Even Semester 2015/2016 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Digital Systems Practicum</span>
+        <span class="course-tag">Computer Networks</span>
+        <span class="course-tag">Computer Networks Practicum</span>
+        <span class="course-tag">Technopreneurship</span>
+        <span class="course-tag">Mobile Applications for Business</span>
+        <span class="course-tag">Selected Topics in Mobile Computing</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2015-2016">
-      <h2 class="semester-title">Odd Semester 2015/2016 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Praktikum Sistem Digital</strong>
-          <p>INF2032 · Classes G &amp; H</p>
-        </div>
-        <div class="list-item">
-          <strong>Pemrograman Web</strong>
-          <p>INF2133 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Perangkat Lunak Enterprise</strong>
-          <p>INF3863 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Technopreneurship</strong>
-          <p>INF4373 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Keamanan Jaringan</strong>
-          <p>INF6673 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Kapita Selekta Komputasi Mobile</strong>
-          <p>INF7173 · 3 Credits</p>
-        </div>
+      <h2 class="semester-title">Odd Semester 2015/2016 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Digital Systems Practicum</span>
+        <span class="course-tag">Web Programming</span>
+        <span class="course-tag">Enterprise Software</span>
+        <span class="course-tag">Technopreneurship</span>
+        <span class="course-tag">Network Security</span>
+        <span class="course-tag">Selected Topics in Mobile Computing</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2014-2015">
-      <h2 class="semester-title">Even Semester 2014/2015 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Praktikum Sistem Digital</strong>
-          <p>INF2032 · 2 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Jaringan Komputer</strong>
-          <p>INF2842 · Classes B &amp; E</p>
-        </div>
-        <div class="list-item">
-          <strong>Praktikum Jaringan Komputer</strong>
-          <p>INF2942 · Classes B &amp; E</p>
-        </div>
-        <div class="list-item">
-          <strong>Perangkat Lunak Enterprise</strong>
-          <p>INF3863 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Ekonomi Informatika</strong>
-          <p>INF3962 · 2 Credits (Classes A &amp; B)</p>
-        </div>
-        <div class="list-item">
-          <strong>Keamanan Jaringan</strong>
-          <p>INF6673 · 3 Credits</p>
-        </div>
+      <h2 class="semester-title">Even Semester 2014/2015 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Digital Systems Practicum</span>
+        <span class="course-tag">Computer Networks</span>
+        <span class="course-tag">Computer Networks Practicum</span>
+        <span class="course-tag">Enterprise Software</span>
+        <span class="course-tag">Informatics Economics</span>
+        <span class="course-tag">Network Security</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2014-2015">
-      <h2 class="semester-title">Odd Semester 2014/2015 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Praktikum Sistem Digital</strong>
-          <p>INF2032 · 2 Credits (Classes E &amp; F)</p>
-        </div>
-        <div class="list-item">
-          <strong>Pemrograman Web</strong>
-          <p>INF2133 · 1.5 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Pengantar Sistem Mobile dan Nirkabel</strong>
-          <p>INF2232 · 2 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Praktikum Aplikasi Mobile</strong>
-          <p>INF3551 · 1 Credits (Classes A &amp; B)</p>
-        </div>
-        <div class="list-item">
-          <strong>Ekonomi Informatika</strong>
-          <p>INF3962 · 2 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Technopreneurship</strong>
-          <p>INF4373 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Keamanan Jaringan</strong>
-          <p>INF6673 · 3 Credits</p>
-        </div>
+      <h2 class="semester-title">Odd Semester 2014/2015 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Digital Systems Practicum</span>
+        <span class="course-tag">Web Programming</span>
+        <span class="course-tag">Introduction to Mobile &amp; Wireless Systems</span>
+        <span class="course-tag">Mobile Applications Practicum</span>
+        <span class="course-tag">Informatics Economics</span>
+        <span class="course-tag">Technopreneurship</span>
+        <span class="course-tag">Network Security</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2013-2014">
-      <h2 class="semester-title">Even Semester 2013/2014 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Jaringan Komputer</strong>
-          <p>INF2842 · Classes D &amp; H</p>
-        </div>
-        <div class="list-item">
-          <strong>Praktikum Jaringan Komputer</strong>
-          <p>INF2942 · Classes D &amp; H</p>
-        </div>
-        <div class="list-item">
-          <strong>Arsitektur Komputer</strong>
-          <p>INF3143 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Kuliah Lapangan</strong>
-          <p>INF3751 · 0.5 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Perangkat Lunak Enterprise</strong>
-          <p>INF3863 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Ekonomi Informatika</strong>
-          <p>INF3962 · 2 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Keamanan Jaringan</strong>
-          <p>INF6673 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Pemrograman Web untuk Piranti Mobile</strong>
-          <p>INF7073 · 1.5 Credits</p>
-        </div>
+      <h2 class="semester-title">Even Semester 2013/2014 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Computer Networks</span>
+        <span class="course-tag">Computer Networks Practicum</span>
+        <span class="course-tag">Computer Architecture</span>
+        <span class="course-tag">Field Study</span>
+        <span class="course-tag">Enterprise Software</span>
+        <span class="course-tag">Informatics Economics</span>
+        <span class="course-tag">Network Security</span>
+        <span class="course-tag">Mobile Web Programming</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2013-2014">
-      <h2 class="semester-title">Odd Semester 2013/2014 · Informatics, UAJY</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Inteligensi Buatan</strong>
-          <p>INF1833 · 3 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Kuliah Lapangan</strong>
-          <p>INF3751 · 0.5 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Ekonomi Informatika</strong>
-          <p>INF3962 · 2 Credits</p>
-        </div>
-        <div class="list-item">
-          <strong>Technopreneurship</strong>
-          <p>INF4373 · 3 Credits (Classes A &amp; B)</p>
-        </div>
-        <div class="list-item">
-          <strong>Perangkat Lunak Enterprise</strong>
-          <p>INF3863 · Classes C &amp; D</p>
-        </div>
+      <h2 class="semester-title">Odd Semester 2013/2014 · Universitas Atma Jaya Yogyakarta</h2>
+      <div class="course-tags">
+        <span class="course-tag">Artificial Intelligence</span>
+        <span class="course-tag">Field Study</span>
+        <span class="course-tag">Informatics Economics</span>
+        <span class="course-tag">Technopreneurship</span>
+        <span class="course-tag">Enterprise Software</span>
       </div>
     </section>
 
     <section class="semester-block" data-year="2006-2013">
       <h2 class="semester-title">2006–2013 · Universitas Kristen Maranatha, Bandung</h2>
-      <div class="grid">
-        <div class="list-item">
-          <strong>Cybersecurity</strong>
-          <p>Undergraduate Course · Lecturer (Jan 2006 – Jul 2013)</p>
-        </div>
-        <div class="list-item">
-          <strong>Linux Administration</strong>
-          <p>Undergraduate Course · Lecturer (Jan 2006 – Jul 2013)</p>
-        </div>
-        <div class="list-item">
-          <strong>Digital Forensics</strong>
-          <p>Undergraduate Course · Lecturer (Jan 2006 – Jul 2013)</p>
-        </div>
+      <div class="course-tags">
+        <span class="course-tag">Cybersecurity</span>
+        <span class="course-tag">Linux Administration</span>
+        <span class="course-tag">Digital Forensics</span>
       </div>
     </section>
 
     <div class="actions-row">
-      <a href="index.html">← Back to Academic Profile</a>
-      <a href="supervision.html">View Thesis &amp; Internship Supervision →</a>
+      <a href="index.html">← Back to Portfolio</a>
+      <a href="supervision.html">View Thesis, Practical Training &amp; Internship Supervision →</a>
     </div>
   </main>
 
   <footer>
-    © <span id="year"></span> Wilfridus Handaya · Academic &amp; Cybersecurity Portfolio · Universitas Atma Jaya Yogyakarta
+    © <span id="year"></span> Wilfridus Handaya · Cybersecurity &amp; Academic Portfolio
   </footer>
 
   <script>
