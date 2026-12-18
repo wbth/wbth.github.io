@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete list of scholarly publications and textbooks by Wilfridus Handaya from Google Scholar.">
+  <title>Publications &amp; Books | Wilfridus Handaya</title>
+  <style>
+    :root {
+      --navy: #142b4a;
+      --blue: #245b91;
+      --gold: #d7a84b;
+      --ink: #243247;
+      --muted: #5a6a80;
+      --paper: #f5f7fa;
+      --white: #ffffff;
+      --line: #e4eaf1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 14px rgba(12, 29, 51, .15);
+    }
+    .brand { font-weight: 700; letter-spacing: .2px; color: var(--white); }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    nav a { color: #eaf1f8; font-size: .92rem; }
+    nav a.active { color: #f1cf86; font-weight: 650; }
+    .page-header {
+      background: linear-gradient(125deg, #142b4a 0%, #245b91 75%, #3979a9 100%);
+      color: white;
+      padding: 56px 6% 48px;
+    }
+    .page-header-inner { max-width: 1120px; margin: auto; }
+    .eyebrow {
+      color: #f1cf86;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.12; margin: 10px 0 12px; }
+    .page-header p { color: #e2eaf3; max-width: 760px; margin: 0; }
+    .page-header a { color: #f1cf86; }
+    main { max-width: 1120px; margin: auto; padding: 40px 6% 70px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: .86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .search-box {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: .9rem;
+      min-width: 240px;
+      background: var(--white);
+      color: var(--ink);
+    }
+    .pub-list { display: grid; gap: 14px; }
+    .pub-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 18px 22px;
+      box-shadow: 0 5px 16px rgba(22, 45, 73, .04);
+    }
+    .pub-item.hidden { display: none; }
+    .pub-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: .8rem;
+    }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eaf1f8;
+      color: #244e78;
+      font-weight: 600;
+    }
+    .pill-book {
+      background: #f5efe0;
+      color: #7c5812;
+    }
+    .pub-title {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .pub-authors {
+      margin: 0 0 4px;
+      color: var(--ink);
+      font-size: .91rem;
+    }
+    .pub-venue {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 28px;
+      font-weight: 600;
+      font-size: .94rem;
+    }
+    footer { text-align: center; padding: 24px; background: #10233c; color: #c9d5e2; font-size: .86rem; }
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      nav { gap: 12px; }
+      .search-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Wilfridus Handaya <span style="color:#e4bd70">|</span> ACADEMIC PROFILE</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#about">About</a>
+      <a href="index.html#research">Research</a>
+      <a href="teaching.html">Teaching</a>
+      <a href="projects.html">Applications</a>
+      <a href="publications.html" class="active">Publications</a>
+      <a href="supervision.html">Supervision</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="eyebrow">Scholarly Output</div>
+      <h1>Publications &amp; Textbooks</h1>
+      <p>
+        Complete list of journal articles, conference proceedings, and textbooks indexed on
+        <a href="https://scholar.google.com/citations?user=-DPPMVQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        and <a href="https://orcid.org/0000-0002-4394-7056" target="_blank" rel="noopener">ORCID</a>.
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter by publication type">
+        <button class="filter-btn active" data-filter="all">All (30)</button>
+        <button class="filter-btn" data-filter="article">Journals &amp; Proceedings (24)</button>
+        <button class="filter-btn" data-filter="book">Books &amp; Textbooks (6)</button>
+      </div>
+      <input class="search-box" type="search" id="searchInput" placeholder="Search title, author, or venue..." aria-label="Search publications">
+    </div>
+
+    <div class="pub-list" id="pubList">
+      <!-- 2026 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Conference</span>
+        </div>
+        <h2 class="pub-title">Integrated Hybrid Learning Framework for Detecting Cryptocurrency Mining Malware Using PE Header Analysis</h2>
+        <p class="pub-authors">Handaya, W. B. T., Yusoff, M. N., &amp; Jantan, A.</p>
+        <p class="pub-venue"><em>2026 5th Asia-Pacific Computer Technologies Conference (APCT)</em>, pp. 187–191. <a href="https://doi.org/10.23919/APCTCPS00003.2026.00037" target="_blank" rel="noopener">doi:10.23919/APCTCPS00003.2026.00037</a></p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Pengembangan Sistem Rekomendasi Merchandise K-Pop dengan Content-Based Filtering dan Scraping Data: Indonesia</h2>
+        <p class="pub-authors">Sorensen, E., Handaya, W. B. T., &amp; Sundoro, B. T.</p>
+        <p class="pub-venue"><em>Jurnal Informatika Atma Jogja</em>, 7(1), 21–32. <a href="https://doi.org/10.24002/jiaj.v7i1.14252" target="_blank" rel="noopener">doi:10.24002/jiaj.v7i1.14252</a></p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Integrasi Asinkron POS dan Stok dengan Workflow n8n: Asynchronous Integration of Point-of-Sale (POS) and Inventory Systems Using n8n Workflows</h2>
+        <p class="pub-authors">Sianipar, R. A. B., Harjoseputro, Y., &amp; Handaya, W. B. T.</p>
+        <p class="pub-venue"><em>HOAQ (High Education of Organization Archive Quality): Jurnal Teknologi Informasi</em>, 17(2), 453–463. <a href="https://doi.org/10.52972/hoaq.vol17no2.p453-463" target="_blank" rel="noopener">doi:10.52972/hoaq.vol17no2.p453-463</a></p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2026</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Implementation of Hand Movement Tracking for Real-Time Sign Language Translation</h2>
+        <p class="pub-authors">Hadi, B. A. A., Handaya, W. B. T., &amp; Suyoto, S.</p>
+        <p class="pub-venue"><em>Journal of Innovation and Community Engagement</em>, 7(2), 173–187.</p>
+      </article>
+
+      <!-- 2025 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Prediksi Akun Bot pada Media Sosial X Menggunakan Random Forest, XGBoost, dan SVM</h2>
+        <p class="pub-authors">Averina, M., Handaya, W. B. T., &amp; Santoso, A. J.</p>
+        <p class="pub-venue"><em>Jurnal Informatika Atma Jogja</em>, 6(2), 57–68. <a href="https://doi.org/10.24002/jiaj.v6i2.12948" target="_blank" rel="noopener">doi:10.24002/jiaj.v6i2.12948</a></p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Deteksi Website Phishing Menggunakan Teknik Machine Learning</h2>
+        <p class="pub-authors">Lukito, &amp; Handaya, W. B. T.</p>
+        <p class="pub-venue"><em>Jurnal Informatika Atma Jogja</em>, 6(1), 69–80. <a href="https://doi.org/10.24002/jiaj.v6i1.11538" target="_blank" rel="noopener">doi:10.24002/jiaj.v6i1.11538</a></p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2025</span>
+          <span class="pill">Proceedings</span>
+        </div>
+        <h2 class="pub-title">Pengembangan Aplikasi KelolaKu dengan Penerapan Metode SARIMA untuk Optimasi Peramalan dan Pengelolaan Data</h2>
+        <p class="pub-authors">Wiguna, R. I., Handaya, W. B. T., &amp; Indriasari, T. D.</p>
+        <p class="pub-venue"><em>Prosiding Seminar Nasional KONSTELASI</em>, 2(1), 333–341.</p>
+      </article>
+
+      <!-- 2024 -->
+      <article class="pub-item" data-type="book">
+        <div class="pub-meta">
+          <span class="pill">2024</span>
+          <span class="pill pill-book">Textbook</span>
+        </div>
+        <h2 class="pub-title">Digital Forensik Dasar (Forensik Digital Dasar)</h2>
+        <p class="pub-authors">Handaya, W. B. T., Santoso, A. J., Juvent, W., &amp; Dharma, J. K. S.</p>
+        <p class="pub-venue">Graha Ilmu. ISBN 978-623-376-541-1.</p>
+      </article>
+
+      <article class="pub-item" data-type="book">
+        <div class="pub-meta">
+          <span class="pill">2024</span>
+          <span class="pill pill-book">Textbook</span>
+        </div>
+        <h2 class="pub-title">Forensik Digital Lanjut</h2>
+        <p class="pub-authors">Handaya, W. B. T., Santoso, A. J., Juvent, W., &amp; Dharma, J. K. S.</p>
+        <p class="pub-venue">Graha Ilmu. ISBN 978-623-376-540-4.</p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2024</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Pembangunan Sistem Mobile Aplikasi Scholarship Kamajaya</h2>
+        <p class="pub-authors">Yudhistira, G. R. V., Dewi, F. K. S., &amp; Handaya, W. B. T.</p>
+        <p class="pub-venue"><em>Jurnal Informatika Atma Jogja</em>, 5(2), 171–180.</p>
+      </article>
+
+      <!-- 2023 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2023</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Comparison of the Packet Wavelet Transform Method for Medical Image Compression</h2>
+        <p class="pub-authors">Atmaja, I. M. A. D. S., Triadi, W. B., Astawa, I. N. G. A., &amp; Radhitya, M. L.</p>
+        <p class="pub-venue"><em>JOIV: International Journal on Informatics Visualization</em>, 7(4), 2373–2379. <a href="https://doi.org/10.62527/joiv.7.4.1732" target="_blank" rel="noopener">doi:10.62527/joiv.7.4.1732</a></p>
+      </article>
+
+      <!-- 2022 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2022</span>
+          <span class="pill">Conference</span>
+        </div>
+        <h2 class="pub-title">User Interactions Analysis on a Moodle-based Online Learning Management System during Pandemic</h2>
+        <p class="pub-authors">Suteja, B. R., &amp; Handaya, W. B. T.</p>
+        <p class="pub-venue"><em>1st International Conference on Emerging Issues in Technology, Engineering and Science</em>.</p>
+      </article>
+
+      <!-- 2020 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2020</span>
+          <span class="pill">Conference</span>
+        </div>
+        <h2 class="pub-title">Machine Learning Approach for Detection of Fileless Cryptocurrency Mining Malware</h2>
+        <p class="pub-authors">Handaya, W. B. T., Yusoff, M. N., &amp; Jantan, A.</p>
+        <p class="pub-venue"><em>Journal of Physics: Conference Series</em>, 1450(1), 012075. <a href="https://doi.org/10.1088/1742-6596/1450/1/012075" target="_blank" rel="noopener">doi:10.1088/1742-6596/1450/1/012075</a></p>
+      </article>
+
+      <!-- 2017 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2017</span>
+          <span class="pill">Proceedings</span>
+        </div>
+        <h2 class="pub-title">Pembangunan Aplikasi Scheduled Maintenance System Berbasis Mobile untuk Fixed Asset di PT. Angkasa Pura I (Persero) Bandara Achmad Yani Semarang</h2>
+        <p class="pub-authors">Naraiswara, G., &amp; Handaya, W. B. T.</p>
+        <p class="pub-venue"><em>Prosiding Seminar Nasional Sains dan Teknologi</em>, 1(1).</p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2017</span>
+          <span class="pill">Proceedings</span>
+        </div>
+        <h2 class="pub-title">Perancangan Sistem Pemantauan Kinerja dan Lokasi Kendaraan Bagian Pelayanan Pelanggan</h2>
+        <p class="pub-authors">Handaya, W. B. T., &amp; Sidhi, T. A. P.</p>
+        <p class="pub-venue"><em>Seminar Nasional Multi Disiplin Ilmu Unisbank 2017</em>.</p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2017</span>
+          <span class="pill">Article</span>
+        </div>
+        <h2 class="pub-title">Perancangan Sistem Pemantauan Kinerja dan Lokasi Kendaraan Bagian Pelayanan Pelanggan</h2>
+        <p class="pub-authors">Handaya, W. B. T., Sidhi, T. A. P., &amp; Pramodya, T. A.</p>
+        <p class="pub-venue">2017.</p>
+      </article>
+
+      <!-- 2016 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2016</span>
+          <span class="pill">Proceedings</span>
+        </div>
+        <h2 class="pub-title">Perancangan Sistem Perangkat Lunak Anti Cyberbullying Berbasis Agen Sebagai Solusi Pencegahan dan Penanganan Dampak Negatif Penggunaan Teknologi Internet</h2>
+        <p class="pub-authors">Handaya, W. B. T., Rahayu, F. S., Sukci, P., &amp; Bening, L.</p>
+        <p class="pub-venue"><em>Seminar Nasional Teknologi dan Informatika 2016</em>.</p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2016</span>
+          <span class="pill">Article</span>
+        </div>
+        <h2 class="pub-title">Implementasi Sistem Perangkat Lunak Anti Cyberbullying Berbasis Agen Sebagai Solusi Pencegahan dan Penanganan Dampak Negatif Penggunaan Teknologi Internet</h2>
+        <p class="pub-authors">Rahayu, F. S., Handaya, W. B. T., &amp; Sukci, L.</p>
+        <p class="pub-venue">2016.</p>
+      </article>
+
+      <!-- 2015 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2015</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Peningkatan Pemasaran Bagi Pengusaha Mikro Alat Permainan Edukatif (APE) di Daerah Istimewa Yogyakarta</h2>
+        <p class="pub-authors">Handaya, W. B. T., Rahayu, F. S., &amp; Widjajani, S.</p>
+        <p class="pub-venue"><em>Maksipreneur</em>, 5(1), 65–75.</p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2015</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Alat Bantu Ajar Sistem Pencernaan dan Sistem Pernafasan pada Manusia Berbasis Web</h2>
+        <p class="pub-authors">Handaya, W. B. T., &amp; Yohanna, M.</p>
+        <p class="pub-venue"><em>Jurnal Informatika</em>, 7(2).</p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2015</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Perancangan Aplikasi Situs Pelangi Kasih Ministry</h2>
+        <p class="pub-authors">Handaya, W. B. T., &amp; Wirawan, M. W.</p>
+        <p class="pub-venue"><em>Jurnal Informatika</em>, 2(2).</p>
+      </article>
+
+      <!-- 2012 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2012</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Optimalisasi Cybermetric Indikator Scholar (Sc) Universitas Kristen Maranatha dengan Mengimplementasikan Sistem Jurnal Online</h2>
+        <p class="pub-authors">Handaya, W.</p>
+        <p class="pub-venue"><em>Jurnal Informatika</em>.</p>
+      </article>
+
+      <!-- 2011 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2011</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Pengembangan Perangkat Lunak untuk Pemantau Jarak Jauh (Remote Monitoring)</h2>
+        <p class="pub-authors">Handaya, W. B. T.</p>
+        <p class="pub-venue"><em>Jurnal Informatika</em>, 2(1), 69–79.</p>
+      </article>
+
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2011</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Implementasi Sistem Pemandu Pendakian Gunung</h2>
+        <p class="pub-authors">Handaya, W. B. T., &amp; Lestari, D. P.</p>
+        <p class="pub-venue"><em>Semantik</em>, 1(1).</p>
+      </article>
+
+      <!-- 2010 -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">2010</span>
+          <span class="pill">Journal</span>
+        </div>
+        <h2 class="pub-title">Rancang Bangun Official Website Indonesian Basketball League (IBL)</h2>
+        <p class="pub-authors">Handaya, W. B. T., &amp; Roneta, D. R.</p>
+        <p class="pub-venue"><em>Jurnal Sistem Informasi</em>, 5(2), 193–200.</p>
+      </article>
+
+      <article class="pub-item" data-type="book">
+        <div class="pub-meta">
+          <span class="pill">2010</span>
+          <span class="pill pill-book">Book</span>
+        </div>
+        <h2 class="pub-title">Linux System Administrator (2010 Edition)</h2>
+        <p class="pub-authors">Ashari, A. (et al.)</p>
+        <p class="pub-venue">Informatika.</p>
+      </article>
+
+      <!-- 2008 -->
+      <article class="pub-item" data-type="book">
+        <div class="pub-meta">
+          <span class="pill">2008</span>
+          <span class="pill pill-book">Book</span>
+        </div>
+        <h2 class="pub-title">Linux System Administrator</h2>
+        <p class="pub-authors">Handaya, W. B. T., Suteja, B. R., &amp; Ashari, A.</p>
+        <p class="pub-venue">Informatika, Bandung.</p>
+      </article>
+
+      <article class="pub-item" data-type="book">
+        <div class="pub-meta">
+          <span class="pill">2008</span>
+          <span class="pill pill-book">Book</span>
+        </div>
+        <h2 class="pub-title">Memasuki Dunia E-Learning</h2>
+        <p class="pub-authors">Suteja, B. R., Sarapung, J. A., &amp; Handaya, W. B. T.</p>
+        <p class="pub-venue">Bandung: Informatika.</p>
+      </article>
+
+      <article class="pub-item" data-type="book">
+        <div class="pub-meta">
+          <span class="pill">2008</span>
+          <span class="pill pill-book">Book</span>
+        </div>
+        <h2 class="pub-title">Cara Praktis Membangun Situs E-Learning dengan Teknologi Open Source</h2>
+        <p class="pub-authors">Emanuel, A. W. R., Witono, T., &amp; Handaya, W. B. T.</p>
+        <p class="pub-venue">Graha Ilmu, Yogyakarta.</p>
+      </article>
+
+      <!-- Undated on Google Scholar -->
+      <article class="pub-item" data-type="article">
+        <div class="pub-meta">
+          <span class="pill">Article</span>
+        </div>
+        <h2 class="pub-title">Aplikasi PointBill Perhitungan Penggunaan Akses Internet Berbasis FreeRadius-Captive Portal</h2>
+        <p class="pub-authors">Toba, M. H., Handaya, W. B. T., et al.</p>
+        <p class="pub-venue">Indexed on Google Scholar.</p>
+      </article>
+    </div>
+
+    <a class="back-link" href="index.html">← Back to Academic Profile</a>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Wilfridus Handaya · Academic &amp; Cybersecurity Portfolio · Universitas Atma Jaya Yogyakarta
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const buttons = document.querySelectorAll(".filter-btn");
+    const items = document.querySelectorAll(".pub-item");
+    const searchInput = document.getElementById("searchInput");
+    let activeFilter = "all";
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      items.forEach((item) => {
+        const matchesType = activeFilter === "all" || item.dataset.type === activeFilter;
+        const matchesText = item.textContent.toLowerCase().includes(query);
+        item.classList.toggle("hidden", !(matchesType && matchesText));
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+  </script>
+</body>
+</html>
