@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Complete list of scholarly publications and textbooks by Wilfridus Handaya from Google Scholar.">
+  <link rel="canonical" href="https://wbth.github.io/publications.html">
+  <meta property="og:title" content="Publications &amp; Books | Wilfridus Handaya">
+  <meta property="og:description" content="Complete list of scholarly publications and textbooks by Wilfridus Handaya from Google Scholar.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wbth.github.io/publications.html">
+  <meta property="og:image" content="https://wbth.github.io/assets/profile.jpg">
+  <meta property="og:image:alt" content="Wilfridus Handaya">
   <title>Publications &amp; Books | Wilfridus Handaya</title>
   <style>
     :root {
@@ -43,7 +50,7 @@
     .brand { font-weight: 700; letter-spacing: .2px; color: var(--white); }
     nav { display: flex; flex-wrap: wrap; gap: 18px; }
     nav a { color: #eaf1f8; font-size: .92rem; }
-    nav a.active { color: #f1cf86; font-weight: 650; }
+    nav a[aria-current="page"] { color: #f1cf86; font-weight: 650; }
     .page-header {
       background: linear-gradient(125deg, #142b4a 0%, #245b91 75%, #3979a9 100%);
       color: white;
@@ -80,7 +87,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .filter-btn.active {
+    .filter-btn[aria-pressed="true"] {
       background: var(--navy);
       color: var(--white);
       border-color: var(--navy);
@@ -103,7 +110,6 @@
       padding: 18px 22px;
       box-shadow: 0 5px 16px rgba(22, 45, 73, .04);
     }
-    .pub-item.hidden { display: none; }
     .pub-meta {
       display: flex;
       flex-wrap: wrap;
@@ -153,8 +159,11 @@
       .search-box { width: 100%; }
     }
   </style>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
     <a class="brand" href="index.html">Wilfridus Handaya <span style="color:#e4bd70">|</span> PORTFOLIO</a>
     <nav aria-label="Main navigation">
@@ -163,7 +172,7 @@
       <a href="projects.html">Applications</a>
       <a href="index.html#research">Research</a>
       <a href="teaching.html">Teaching</a>
-      <a href="publications.html" class="active">Publications</a>
+      <a href="publications.html" aria-current="page">Publications</a>
       <a href="supervision.html">Supervision</a>
       <a href="index.html#contact">Contact</a>
     </nav>
@@ -181,19 +190,20 @@
     </div>
   </div>
 
-  <main>
-    <div class="toolbar">
+  <main id="main" tabindex="-1">
+    <div class="toolbar" hidden>
       <div class="filters" role="group" aria-label="Filter by publication type">
-        <button class="filter-btn active" data-filter="all">All (30)</button>
-        <button class="filter-btn" data-filter="article">Journals &amp; Proceedings (24)</button>
-        <button class="filter-btn" data-filter="book">Books &amp; Textbooks (6)</button>
+        <button class="filter-btn" aria-pressed="true" data-filter="all">All (30)</button>
+        <button class="filter-btn" aria-pressed="false" data-filter="article">Journals &amp; Proceedings (24)</button>
+        <button class="filter-btn" aria-pressed="false" data-filter="book">Books &amp; Textbooks (6)</button>
       </div>
       <input class="search-box" type="search" id="searchInput" placeholder="Search title, author, or venue..." aria-label="Search publications">
     </div>
+    <p id="results" role="status"></p>
 
     <div class="pub-list" id="pubList">
       <!-- 2026 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2026</span>
           <span class="pill">Conference</span>
@@ -203,7 +213,7 @@
         <p class="pub-venue"><em>2026 5th Asia-Pacific Computer Technologies Conference (APCT)</em>, pp. 187–191. <a href="https://doi.org/10.23919/APCTCPS00003.2026.00037" target="_blank" rel="noopener">doi:10.23919/APCTCPS00003.2026.00037</a></p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2026</span>
           <span class="pill">Journal</span>
@@ -213,7 +223,7 @@
         <p class="pub-venue"><em>Jurnal Informatika Atma Jogja</em>, 7(1), 21–32. <a href="https://doi.org/10.24002/jiaj.v7i1.14252" target="_blank" rel="noopener">doi:10.24002/jiaj.v7i1.14252</a></p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2026</span>
           <span class="pill">Journal</span>
@@ -223,7 +233,7 @@
         <p class="pub-venue"><em>HOAQ (High Education of Organization Archive Quality): Jurnal Teknologi Informasi</em>, 17(2), 453–463. <a href="https://doi.org/10.52972/hoaq.vol17no2.p453-463" target="_blank" rel="noopener">doi:10.52972/hoaq.vol17no2.p453-463</a></p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2026</span>
           <span class="pill">Journal</span>
@@ -234,7 +244,7 @@
       </article>
 
       <!-- 2025 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2025</span>
           <span class="pill">Journal</span>
@@ -244,7 +254,7 @@
         <p class="pub-venue"><em>Jurnal Informatika Atma Jogja</em>, 6(2), 57–68. <a href="https://doi.org/10.24002/jiaj.v6i2.12948" target="_blank" rel="noopener">doi:10.24002/jiaj.v6i2.12948</a></p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2025</span>
           <span class="pill">Journal</span>
@@ -254,7 +264,7 @@
         <p class="pub-venue"><em>Jurnal Informatika Atma Jogja</em>, 6(1), 69–80. <a href="https://doi.org/10.24002/jiaj.v6i1.11538" target="_blank" rel="noopener">doi:10.24002/jiaj.v6i1.11538</a></p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2025</span>
           <span class="pill">Proceedings</span>
@@ -265,7 +275,7 @@
       </article>
 
       <!-- 2024 -->
-      <article class="pub-item" data-type="book">
+      <article class="pub-item" data-category="book">
         <div class="pub-meta">
           <span class="pill">2024</span>
           <span class="pill pill-book">Textbook</span>
@@ -275,7 +285,7 @@
         <p class="pub-venue">Graha Ilmu. ISBN 978-623-376-541-1.</p>
       </article>
 
-      <article class="pub-item" data-type="book">
+      <article class="pub-item" data-category="book">
         <div class="pub-meta">
           <span class="pill">2024</span>
           <span class="pill pill-book">Textbook</span>
@@ -285,7 +295,7 @@
         <p class="pub-venue">Graha Ilmu. ISBN 978-623-376-540-4.</p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2024</span>
           <span class="pill">Journal</span>
@@ -296,7 +306,7 @@
       </article>
 
       <!-- 2023 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2023</span>
           <span class="pill">Journal</span>
@@ -307,7 +317,7 @@
       </article>
 
       <!-- 2022 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2022</span>
           <span class="pill">Conference</span>
@@ -318,7 +328,7 @@
       </article>
 
       <!-- 2020 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2020</span>
           <span class="pill">Conference</span>
@@ -329,7 +339,7 @@
       </article>
 
       <!-- 2017 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2017</span>
           <span class="pill">Proceedings</span>
@@ -339,7 +349,7 @@
         <p class="pub-venue"><em>Prosiding Seminar Nasional Sains dan Teknologi</em>, 1(1).</p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2017</span>
           <span class="pill">Proceedings</span>
@@ -349,7 +359,7 @@
         <p class="pub-venue"><em>Seminar Nasional Multi Disiplin Ilmu Unisbank 2017</em>.</p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2017</span>
           <span class="pill">Journal</span>
@@ -360,7 +370,7 @@
       </article>
 
       <!-- 2016 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2016</span>
           <span class="pill">Proceedings</span>
@@ -370,7 +380,7 @@
         <p class="pub-venue"><em>Seminar Nasional Teknologi dan Informatika 2016</em>.</p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2016</span>
           <span class="pill">Journal</span>
@@ -381,7 +391,7 @@
       </article>
 
       <!-- 2015 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2015</span>
           <span class="pill">Journal</span>
@@ -391,7 +401,7 @@
         <p class="pub-venue"><em>Maksipreneur</em>, 5(1), 65–75.</p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2015</span>
           <span class="pill">Journal</span>
@@ -401,7 +411,7 @@
         <p class="pub-venue"><em>Jurnal Informatika</em>, 7(2).</p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2015</span>
           <span class="pill">Journal</span>
@@ -412,7 +422,7 @@
       </article>
 
       <!-- 2012 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2012</span>
           <span class="pill">Journal</span>
@@ -423,7 +433,7 @@
       </article>
 
       <!-- 2011 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2011</span>
           <span class="pill">Journal</span>
@@ -433,7 +443,7 @@
         <p class="pub-venue"><em>Jurnal Informatika</em>, 2(1), 69–79.</p>
       </article>
 
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2011</span>
           <span class="pill">Journal</span>
@@ -444,7 +454,7 @@
       </article>
 
       <!-- 2010 -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">2010</span>
           <span class="pill">Journal</span>
@@ -454,7 +464,7 @@
         <p class="pub-venue"><em>Jurnal Sistem Informasi</em>, 5(2), 193–200.</p>
       </article>
 
-      <article class="pub-item" data-type="book">
+      <article class="pub-item" data-category="book">
         <div class="pub-meta">
           <span class="pill">2010</span>
           <span class="pill pill-book">Book</span>
@@ -465,7 +475,7 @@
       </article>
 
       <!-- 2008 -->
-      <article class="pub-item" data-type="book">
+      <article class="pub-item" data-category="book">
         <div class="pub-meta">
           <span class="pill">2008</span>
           <span class="pill pill-book">Book</span>
@@ -475,7 +485,7 @@
         <p class="pub-venue">Informatika, Bandung.</p>
       </article>
 
-      <article class="pub-item" data-type="book">
+      <article class="pub-item" data-category="book">
         <div class="pub-meta">
           <span class="pill">2008</span>
           <span class="pill pill-book">Book</span>
@@ -485,7 +495,7 @@
         <p class="pub-venue">Bandung: Informatika.</p>
       </article>
 
-      <article class="pub-item" data-type="book">
+      <article class="pub-item" data-category="book">
         <div class="pub-meta">
           <span class="pill">2008</span>
           <span class="pill pill-book">Book</span>
@@ -496,7 +506,7 @@
       </article>
 
       <!-- Undated on Google Scholar -->
-      <article class="pub-item" data-type="article">
+      <article class="pub-item" data-category="article">
         <div class="pub-meta">
           <span class="pill">Journal</span>
         </div>
@@ -513,33 +523,5 @@
     © <span id="year"></span> Wilfridus Handaya · Academic &amp; Cybersecurity Portfolio · Universitas Atma Jaya Yogyakarta
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const buttons = document.querySelectorAll(".filter-btn");
-    const items = document.querySelectorAll(".pub-item");
-    const searchInput = document.getElementById("searchInput");
-    let activeFilter = "all";
-
-    function applyFilters() {
-      const query = searchInput.value.trim().toLowerCase();
-      items.forEach((item) => {
-        const matchesType = activeFilter === "all" || item.dataset.type === activeFilter;
-        const matchesText = item.textContent.toLowerCase().includes(query);
-        item.classList.toggle("hidden", !(matchesType && matchesText));
-      });
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        applyFilters();
-      });
-    });
-
-    searchInput.addEventListener("input", applyFilters);
-  </script>
 </body>
 </html>

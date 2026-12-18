@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Undergraduate thesis supervision by Wilfridus Handaya, Informatics, Universitas Atma Jaya Yogyakarta.">
+  <link rel="canonical" href="https://wbth.github.io/supervision.html">
+  <meta property="og:title" content="Thesis Supervision | Wilfridus Handaya">
+  <meta property="og:description" content="Undergraduate thesis supervision by Wilfridus Handaya, Informatics, Universitas Atma Jaya Yogyakarta.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wbth.github.io/supervision.html">
+  <meta property="og:image" content="https://wbth.github.io/assets/profile.jpg">
+  <meta property="og:image:alt" content="Wilfridus Handaya">
   <title>Thesis Supervision | Wilfridus Handaya</title>
   <style>
     :root {
@@ -43,7 +50,7 @@
     .brand { font-weight: 700; letter-spacing: .2px; color: var(--white); }
     nav { display: flex; flex-wrap: wrap; gap: 18px; }
     nav a { color: #eaf1f8; font-size: .92rem; }
-    nav a.active { color: #f1cf86; font-weight: 650; }
+    nav a[aria-current="page"] { color: #f1cf86; font-weight: 650; }
     .page-header {
       background: linear-gradient(125deg, #142b4a 0%, #245b91 75%, #3979a9 100%);
       color: white;
@@ -79,7 +86,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .filter-btn.active {
+    .filter-btn[aria-pressed="true"] {
       background: var(--navy);
       color: var(--white);
       border-color: var(--navy);
@@ -102,7 +109,6 @@
       padding: 18px 22px;
       box-shadow: 0 5px 16px rgba(22, 45, 73, .04);
     }
-    .thesis-item.hidden { display: none; }
     .thesis-meta {
       display: flex;
       flex-wrap: wrap;
@@ -181,8 +187,11 @@
       .kp-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
     <a class="brand" href="index.html">Wilfridus Handaya <span style="color:#e4bd70">|</span> PORTFOLIO</a>
     <nav aria-label="Main navigation">
@@ -192,7 +201,7 @@
       <a href="index.html#research">Research</a>
       <a href="teaching.html">Teaching</a>
       <a href="publications.html">Publications</a>
-      <a href="supervision.html" class="active">Supervision</a>
+      <a href="supervision.html" aria-current="page">Supervision</a>
       <a href="index.html#contact">Contact</a>
     </nav>
   </header>
@@ -208,7 +217,7 @@
     </div>
   </div>
 
-  <main>
+  <main id="main" tabindex="-1">
     <p style="margin:0 0 22px; display:flex; flex-wrap:wrap; gap:14px; font-weight:600; font-size:.94rem;">
       <a href="#thesis">Thesis (36)</a>
       <span>·</span>
@@ -219,15 +228,16 @@
 
     <section id="thesis">
       <h2 style="color:var(--navy); font-size:1.55rem; margin:0 0 16px;">Undergraduate Thesis Supervision</h2>
-      <div class="toolbar">
+      <div class="toolbar" hidden>
         <div class="filters" role="group" aria-label="Filter by topic">
-          <button class="filter-btn active" data-filter="all">All (36)</button>
-          <button class="filter-btn" data-filter="security">Cybersecurity &amp; Governance</button>
-          <button class="filter-btn" data-filter="aiml">AI / ML &amp; Threat Detection</button>
-          <button class="filter-btn" data-filter="systems">Systems, Crypto &amp; OSINT</button>
+          <button class="filter-btn" aria-pressed="true" data-filter="all">All (36)</button>
+          <button class="filter-btn" aria-pressed="false" data-filter="security">Cybersecurity &amp; Governance</button>
+          <button class="filter-btn" aria-pressed="false" data-filter="aiml">AI / ML &amp; Threat Detection</button>
+          <button class="filter-btn" aria-pressed="false" data-filter="systems">Systems, Crypto &amp; OSINT</button>
         </div>
         <input class="search-box" type="search" id="searchInput" placeholder="Search title or student name..." aria-label="Search theses">
       </div>
+      <p id="results" role="status"></p>
 
     <div class="thesis-list" id="thesisList">
       <article class="thesis-item" data-category="security">
@@ -795,33 +805,5 @@
     © <span id="year"></span> Wilfridus Handaya · Academic &amp; Cybersecurity Portfolio · Universitas Atma Jaya Yogyakarta
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const buttons = document.querySelectorAll(".filter-btn");
-    const items = document.querySelectorAll(".thesis-item");
-    const searchInput = document.getElementById("searchInput");
-    let activeFilter = "all";
-
-    function applyFilters() {
-      const query = searchInput.value.trim().toLowerCase();
-      items.forEach((item) => {
-        const matchesCat = activeFilter === "all" || item.dataset.category === activeFilter;
-        const matchesText = item.textContent.toLowerCase().includes(query);
-        item.classList.toggle("hidden", !(matchesCat && matchesText));
-      });
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        applyFilters();
-      });
-    });
-
-    searchInput.addEventListener("input", applyFilters);
-  </script>
 </body>
 </html>

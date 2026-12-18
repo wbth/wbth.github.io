@@ -9,6 +9,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wbth.github.io/">
   <meta property="og:image" content="https://wbth.github.io/assets/profile.jpg">
+  <link rel="canonical" href="https://wbth.github.io/">
+  <meta property="og:image:alt" content="Wilfridus Handaya">
   <title>Wilfridus Handaya | Cybersecurity &amp; Academic Portfolio</title>
   <style>
     :root {
@@ -86,7 +88,7 @@
       box-shadow: 0 12px 30px rgba(10, 22, 40, .28);
     }
     main { max-width: 1120px; margin: auto; padding: 48px 6% 70px; }
-    section { margin-bottom: 54px; scroll-margin-top: 90px; }
+    section { margin-bottom: 54px; }
     .section-kicker { color: var(--blue); text-transform: uppercase; letter-spacing: 1.6px; font-size: .75rem; font-weight: 750; }
     h2.section-title { color: var(--navy); font-size: 1.8rem; margin: 5px 0 18px; }
     .intro { max-width: 860px; color: var(--muted); }
@@ -136,8 +138,11 @@
       .contact { align-items: flex-start; flex-direction: column; }
     }
   </style>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
     <div class="brand">Wilfridus Handaya <span style="color:#e4bd70">|</span> PORTFOLIO</div>
     <nav aria-label="Main navigation">
@@ -172,7 +177,7 @@
     </div>
   </div>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section id="about">
       <div class="section-kicker">Profile</div>
       <h2 class="section-title">About Me</h2>
@@ -440,8 +445,5 @@
   <footer>
     © <span id="year"></span> Wilfridus Handaya · Cybersecurity &amp; Academic Portfolio
   </footer>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>

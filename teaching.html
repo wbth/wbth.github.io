@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Teaching history and courses taught by Wilfridus Handaya since 2006.">
+  <link rel="canonical" href="https://wbth.github.io/teaching.html">
+  <meta property="og:title" content="Teaching History | Wilfridus Handaya">
+  <meta property="og:description" content="Teaching history and courses taught by Wilfridus Handaya since 2006.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wbth.github.io/teaching.html">
+  <meta property="og:image" content="https://wbth.github.io/assets/profile.jpg">
+  <meta property="og:image:alt" content="Wilfridus Handaya">
   <title>Teaching History | Wilfridus Handaya</title>
   <style>
     :root {
@@ -43,7 +50,7 @@
     .brand { font-weight: 700; letter-spacing: .2px; color: var(--white); }
     nav { display: flex; flex-wrap: wrap; gap: 18px; }
     nav a { color: #eaf1f8; font-size: .92rem; }
-    nav a.active { color: #f1cf86; font-weight: 650; }
+    nav a[aria-current="page"] { color: #f1cf86; font-weight: 650; }
     .page-header {
       background: linear-gradient(125deg, #142b4a 0%, #245b91 75%, #3979a9 100%);
       color: white;
@@ -76,7 +83,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .filter-btn.active {
+    .filter-btn[aria-pressed="true"] {
       background: var(--navy);
       color: var(--white);
       border-color: var(--navy);
@@ -90,7 +97,6 @@
       margin-bottom: 14px;
       box-shadow: 0 4px 12px rgba(22, 45, 73, .035);
     }
-    .semester-block.hidden { display: none; }
     .semester-title {
       color: var(--navy);
       font-size: 1.04rem;
@@ -125,8 +131,11 @@
       nav { gap: 12px; }
     }
   </style>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
     <a class="brand" href="index.html">Wilfridus Handaya <span style="color:#e4bd70">|</span> PORTFOLIO</a>
     <nav aria-label="Main navigation">
@@ -134,7 +143,7 @@
       <a href="index.html#practice">Experience</a>
       <a href="projects.html">Applications</a>
       <a href="index.html#research">Research</a>
-      <a href="teaching.html" class="active">Teaching</a>
+      <a href="teaching.html" aria-current="page">Teaching</a>
       <a href="publications.html">Publications</a>
       <a href="supervision.html">Supervision</a>
       <a href="index.html#contact">Contact</a>
@@ -153,22 +162,23 @@
     </div>
   </div>
 
-  <main>
-    <div class="toolbar" role="group" aria-label="Filter by academic year">
-      <button class="filter-btn active" data-year="all">All Semesters</button>
-      <button class="filter-btn" data-year="2026-2027">2026/2027</button>
-      <button class="filter-btn" data-year="2025-2026">2025/2026</button>
-      <button class="filter-btn" data-year="2024-2025">2024/2025</button>
-      <button class="filter-btn" data-year="2023-2024">2023/2024</button>
-      <button class="filter-btn" data-year="2017-2018">2017/2018</button>
-      <button class="filter-btn" data-year="2016-2017">2016/2017</button>
-      <button class="filter-btn" data-year="2015-2016">2015/2016</button>
-      <button class="filter-btn" data-year="2014-2015">2014/2015</button>
-      <button class="filter-btn" data-year="2013-2014">2013/2014</button>
-      <button class="filter-btn" data-year="2006-2013">2006–2013 (UKM)</button>
+  <main id="main" tabindex="-1">
+    <div class="toolbar" hidden role="group" aria-label="Filter by academic year">
+      <button class="filter-btn" aria-pressed="true" data-filter="all">All Semesters</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2026-2027">2026/2027</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2025-2026">2025/2026</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2024-2025">2024/2025</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2023-2024">2023/2024</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2017-2018">2017/2018</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2016-2017">2016/2017</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2015-2016">2015/2016</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2014-2015">2014/2015</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2013-2014">2013/2014</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2006-2013">2006–2013 (UKM)</button>
     </div>
+    <p id="results" role="status"></p>
 
-    <section class="semester-block" data-year="2026-2027">
+    <section class="semester-block" data-category="2026-2027">
       <h2 class="semester-title">Odd Semester 2026/2027 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Ethical Hacking</span>
@@ -180,7 +190,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2025-2026">
+    <section class="semester-block" data-category="2025-2026">
       <h2 class="semester-title">Even Semester 2025/2026 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Digital Forensics</span>
@@ -192,7 +202,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2025-2026">
+    <section class="semester-block" data-category="2025-2026">
       <h2 class="semester-title">Odd Semester 2025/2026 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Network Security</span>
@@ -202,7 +212,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2024-2025">
+    <section class="semester-block" data-category="2024-2025">
       <h2 class="semester-title">Even Semester 2024/2025 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">System Security Fundamentals</span>
@@ -211,7 +221,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2024-2025">
+    <section class="semester-block" data-category="2024-2025">
       <h2 class="semester-title">Odd Semester 2024/2025 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Web Programming</span>
@@ -221,7 +231,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2023-2024">
+    <section class="semester-block" data-category="2023-2024">
       <h2 class="semester-title">Even Semester 2023/2024 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">System Security Fundamentals</span>
@@ -231,7 +241,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2023-2024">
+    <section class="semester-block" data-category="2023-2024">
       <h2 class="semester-title">Odd Semester 2023/2024 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Thesis Proposal Writing</span>
@@ -240,7 +250,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2017-2018">
+    <section class="semester-block" data-category="2017-2018">
       <h2 class="semester-title">Odd Semester 2017/2018 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Introduction to Information Systems</span>
@@ -248,7 +258,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2016-2017">
+    <section class="semester-block" data-category="2016-2017">
       <h2 class="semester-title">Even Semester 2016/2017 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Digital Systems Practicum</span>
@@ -256,7 +266,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2016-2017">
+    <section class="semester-block" data-category="2016-2017">
       <h2 class="semester-title">Odd Semester 2016/2017 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Digital Systems Practicum</span>
@@ -268,7 +278,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2015-2016">
+    <section class="semester-block" data-category="2015-2016">
       <h2 class="semester-title">Even Semester 2015/2016 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Digital Systems Practicum</span>
@@ -280,7 +290,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2015-2016">
+    <section class="semester-block" data-category="2015-2016">
       <h2 class="semester-title">Odd Semester 2015/2016 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Digital Systems Practicum</span>
@@ -292,7 +302,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2014-2015">
+    <section class="semester-block" data-category="2014-2015">
       <h2 class="semester-title">Even Semester 2014/2015 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Digital Systems Practicum</span>
@@ -304,7 +314,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2014-2015">
+    <section class="semester-block" data-category="2014-2015">
       <h2 class="semester-title">Odd Semester 2014/2015 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Digital Systems Practicum</span>
@@ -317,7 +327,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2013-2014">
+    <section class="semester-block" data-category="2013-2014">
       <h2 class="semester-title">Even Semester 2013/2014 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Computer Networks</span>
@@ -331,7 +341,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2013-2014">
+    <section class="semester-block" data-category="2013-2014">
       <h2 class="semester-title">Odd Semester 2013/2014 · Universitas Atma Jaya Yogyakarta</h2>
       <div class="course-tags">
         <span class="course-tag">Artificial Intelligence</span>
@@ -342,7 +352,7 @@
       </div>
     </section>
 
-    <section class="semester-block" data-year="2006-2013">
+    <section class="semester-block" data-category="2006-2013">
       <h2 class="semester-title">2006–2013 · Universitas Kristen Maranatha, Bandung</h2>
       <div class="course-tags">
         <span class="course-tag">Cybersecurity</span>
@@ -361,22 +371,5 @@
     © <span id="year"></span> Wilfridus Handaya · Cybersecurity &amp; Academic Portfolio
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const buttons = document.querySelectorAll(".filter-btn");
-    const blocks = document.querySelectorAll(".semester-block");
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const year = btn.dataset.year;
-        blocks.forEach((block) => {
-          block.classList.toggle("hidden", year !== "all" && block.dataset.year !== year);
-        });
-      });
-    });
-  </script>
 </body>
 </html>

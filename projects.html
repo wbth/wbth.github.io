@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Selected applications, cybersecurity tools, forensics labs, and teaching platforms by Wilfridus Handaya.">
+  <link rel="canonical" href="https://wbth.github.io/projects.html">
+  <meta property="og:title" content="Applications &amp; Labs | Wilfridus Handaya">
+  <meta property="og:description" content="Selected applications, cybersecurity tools, forensics labs, and teaching platforms by Wilfridus Handaya.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wbth.github.io/projects.html">
+  <meta property="og:image" content="https://wbth.github.io/assets/profile.jpg">
+  <meta property="og:image:alt" content="Wilfridus Handaya">
   <title>Applications &amp; Labs | Wilfridus Handaya</title>
   <style>
     :root {
@@ -43,7 +50,7 @@
     .brand { font-weight: 700; letter-spacing: .2px; color: var(--white); }
     nav { display: flex; flex-wrap: wrap; gap: 18px; }
     nav a { color: #eaf1f8; font-size: .92rem; }
-    nav a.active { color: #f1cf86; font-weight: 650; }
+    nav a[aria-current="page"] { color: #f1cf86; font-weight: 650; }
     .page-header {
       background: linear-gradient(125deg, #142b4a 0%, #245b91 75%, #3979a9 100%);
       color: white;
@@ -79,7 +86,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .filter-btn.active {
+    .filter-btn[aria-pressed="true"] {
       background: var(--navy);
       color: var(--white);
       border-color: var(--navy);
@@ -104,7 +111,6 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .card.hidden { display: none; }
     .card-tag {
       display: inline-block;
       margin-bottom: 10px;
@@ -142,14 +148,17 @@
       .search-box { width: 100%; }
     }
   </style>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="topbar">
     <a class="brand" href="index.html">Wilfridus Handaya <span style="color:#e4bd70">|</span> PORTFOLIO</a>
     <nav aria-label="Main navigation">
       <a href="index.html#about">About</a>
       <a href="index.html#practice">Experience</a>
-      <a href="projects.html" class="active">Applications</a>
+      <a href="projects.html" aria-current="page">Applications</a>
       <a href="index.html#research">Research</a>
       <a href="teaching.html">Teaching</a>
       <a href="publications.html">Publications</a>
@@ -170,16 +179,17 @@
     </div>
   </div>
 
-  <main>
-    <div class="toolbar">
+  <main id="main" tabindex="-1">
+    <div class="toolbar" hidden>
       <div class="filters" role="group" aria-label="Filter by category">
-        <button class="filter-btn active" data-filter="all">All (15)</button>
-        <button class="filter-btn" data-filter="research">Research &amp; Threat Intel</button>
-        <button class="filter-btn" data-filter="forensics">Forensics &amp; Security Tools</button>
-        <button class="filter-btn" data-filter="labs">Teaching Labs &amp; Systems</button>
+        <button class="filter-btn" aria-pressed="true" data-filter="all">All (15)</button>
+        <button class="filter-btn" aria-pressed="false" data-filter="research">Research &amp; Threat Intel</button>
+        <button class="filter-btn" aria-pressed="false" data-filter="forensics">Forensics &amp; Security Tools</button>
+        <button class="filter-btn" aria-pressed="false" data-filter="labs">Teaching Labs &amp; Systems</button>
       </div>
       <input class="search-box" type="search" id="searchInput" placeholder="Search tool or stack..." aria-label="Search applications">
     </div>
+    <p id="results" role="status"></p>
 
     <div class="grid" id="projectGrid">
       <article class="card" data-category="research">
@@ -378,33 +388,5 @@
     © <span id="year"></span> Wilfridus Handaya · Academic &amp; Cybersecurity Portfolio · Universitas Atma Jaya Yogyakarta
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const buttons = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll("#projectGrid .card");
-    const searchInput = document.getElementById("searchInput");
-    let activeFilter = "all";
-
-    function applyFilters() {
-      const query = searchInput.value.trim().toLowerCase();
-      cards.forEach((card) => {
-        const matchesCat = activeFilter === "all" || card.dataset.category === activeFilter;
-        const matchesText = card.textContent.toLowerCase().includes(query);
-        card.classList.toggle("hidden", !(matchesCat && matchesText));
-      });
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        applyFilters();
-      });
-    });
-
-    searchInput.addEventListener("input", applyFilters);
-  </script>
 </body>
 </html>

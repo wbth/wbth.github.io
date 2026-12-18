@@ -1,0 +1,26 @@
+[hidden] { display: none !important; }
+body { overflow-wrap: anywhere; }
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  background: white;
+  padding: 10px 16px;
+}
+.skip-link:not(:focus) { transform: translateY(-150%); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+#results { color: var(--muted); font-size: .94rem; }
+.search-box { max-width: 100%; min-width: 0; }
+.filter-btn { min-height: 36px; }
+nav a { display: inline-block; min-height: 24px; }
+@media (max-width: 1200px), (max-height: 500px) {
+  .topbar { position: static; }
+  section[id] { scroll-margin-top: 1rem; }
+}
+@media (min-width: 1201px) and (min-height: 501px) {
+  html { scroll-padding-top: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
