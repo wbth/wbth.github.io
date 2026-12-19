@@ -124,6 +124,11 @@
     .contact h2 { margin: 0 0 7px; }
     .contact p { color: #dce7f2; margin: 0; }
     .contact a { color: #f1cf86; }
+    .contact a[href^="mailto:"] { white-space: nowrap; }
+    @media (max-width: 400px) {
+      .contact { padding-inline: 16px; }
+      .contact a[href^="mailto:"] { font-size: min(1rem, 4.8vw); }
+    }
     footer { text-align: center; padding: 24px; background: #10233c; color: #c9d5e2; font-size: .86rem; }
     @media (max-width: 860px) {
       .grid { grid-template-columns: repeat(2, 1fr); }

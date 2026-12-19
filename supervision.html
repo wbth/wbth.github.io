@@ -163,28 +163,29 @@
     }
     .kp-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .kp-item {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 1px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
       background: var(--white);
       border: 1px solid var(--line);
-      border-left: 4px solid var(--blue);
       border-radius: 8px;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      overflow: hidden;
     }
-    .kp-item strong { color: var(--navy); font-size: .96rem; }
-    .kp-item span.sub { display: block; color: var(--muted); font-size: .84rem; }
+    .kp-grid li {
+      box-shadow: 0 0 0 1px var(--line);
+      background: var(--white);
+      color: var(--navy);
+      font-size: .96rem;
+      line-height: 1.4;
+      padding: 9px 12px;
+    }
     footer { text-align: center; padding: 24px; background: #10233c; color: #c9d5e2; font-size: .86rem; }
     @media (max-width: 760px) {
       .topbar { align-items: flex-start; flex-direction: column; }
       nav { gap: 12px; }
       .search-box { width: 100%; }
-      .kp-grid { grid-template-columns: 1fr; }
     }
   </style>
   <link rel="stylesheet" href="assets/site.css">
@@ -600,169 +601,31 @@
       <p class="subsection-intro">
         Students supervised for practical training in Informatics, Universitas Atma Jaya Yogyakarta.
       </p>
-      <div class="kp-grid">
-        <div class="kp-item">
-          <div>
-            <strong>Sekar Arum Triwening Widyasari</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>F. Hanindya Fernandito</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Rubenz Tampubolon</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Carlos Imanuel Tangan Watun</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Nicolaus Kevin Putra Hardito</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Farell Rayner Nathanael Geovano</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Bonifasius Adhi Renalge Dewanto</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Marselino Adimas Visi Pratama</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Kristina Adine Mustika Arnalda</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Patrik Restu Kustranggono</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Elvinus</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Jawara Theo Christo</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Charli Palangan</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Bonaventura Abhinaya Prasada</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Muhammad Michael Novsada Phasa</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Javier Quentino Atmaja Guntara</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Melati Sukma</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>I Putu Wisnawa Andrian</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Stevin</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Taura Fransiskus Darsono</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Valentinus Edward Hutomo</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Christopher William</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Mardika Gidion Omega Limbongan</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-      </div>
+      <ul class="kp-grid">
+        <li>Sekar Arum Triwening Widyasari</li>
+        <li>F. Hanindya Fernandito</li>
+        <li>Rubenz Tampubolon</li>
+        <li>Carlos Imanuel Tangan Watun</li>
+        <li>Nicolaus Kevin Putra Hardito</li>
+        <li>Farell Rayner Nathanael Geovano</li>
+        <li>Bonifasius Adhi Renalge Dewanto</li>
+        <li>Marselino Adimas Visi Pratama</li>
+        <li>Kristina Adine Mustika Arnalda</li>
+        <li>Patrik Restu Kustranggono</li>
+        <li>Elvinus</li>
+        <li>Jawara Theo Christo</li>
+        <li>Charli Palangan</li>
+        <li>Bonaventura Abhinaya Prasada</li>
+        <li>Muhammad Michael Novsada Phasa</li>
+        <li>Javier Quentino Atmaja Guntara</li>
+        <li>Melati Sukma</li>
+        <li>I Putu Wisnawa Andrian</li>
+        <li>Stevin</li>
+        <li>Taura Fransiskus Darsono</li>
+        <li>Valentinus Edward Hutomo</li>
+        <li>Christopher William</li>
+        <li>Mardika Gidion Omega Limbongan</li>
+      </ul>
     </section>
 
     <section class="subsection" id="magang">
@@ -770,29 +633,11 @@
       <p class="subsection-intro">
         Students supervised for industry internships in Informatics, Universitas Atma Jaya Yogyakarta.
       </p>
-      <div class="kp-grid">
-        <div class="kp-item">
-          <div>
-            <strong>Gregorius Fuchen Taran Boro</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Candra Dionisius Sihotang</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-        <div class="kp-item">
-          <div>
-            <strong>Carolus Seto Arianto</strong>
-            <span class="sub">Informatics, UAJY</span>
-          </div>
-          <span class="pill pill-status">Completed</span>
-        </div>
-      </div>
+      <ul class="kp-grid">
+        <li>Gregorius Fuchen Taran Boro</li>
+        <li>Candra Dionisius Sihotang</li>
+        <li>Carolus Seto Arianto</li>
+      </ul>
     </section>
 
     <a class="back-link" href="index.html">← Back to Portfolio</a>
